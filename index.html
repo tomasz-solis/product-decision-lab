@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tomasz Solis — Product Decision Scientist</title>
-<meta name="description" content="I build the decision systems product teams rely on when the evidence is incomplete.">
+<title>Tomasz Solis, Product Decision Scientist</title>
+<meta name="description" content="I build decision tools for product teams working with incomplete evidence.">
 <link rel="canonical" href="https://tomasz-solis.github.io/product-decision-lab/">
 
 <!-- Icons -->
@@ -17,8 +17,8 @@
 <meta property="og:site_name" content="Product Decision Lab">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://tomasz-solis.github.io/product-decision-lab/">
-<meta property="og:title" content="Tomasz Solis — Product Decision Scientist">
-<meta property="og:description" content="Measure, test, decide. Three working tools for product teams deciding under uncertainty: measurement readiness, experimentation, and decision analysis.">
+<meta property="og:title" content="Tomasz Solis, Product Decision Scientist">
+<meta property="og:description" content="Measure, test, decide. Three working tools for product teams deciding with incomplete evidence.">
 <meta property="og:image" content="https://tomasz-solis.github.io/product-decision-lab/assets/og-image.png">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
@@ -281,38 +281,24 @@
 </head>
 <body>
 <main>
-
   <section class="hero">
     <h1>Tomasz Solis</h1>
     <p class="title">Product Decision Scientist</p>
-    <p class="primary">I build the systems product teams use to decide under uncertainty:
-      measurement readiness, experimentation, and decision analysis for the common case
-      where the experiment is imperfect and a call still has to be made.</p>
-    <p class="thesis">Most product decisions are made on incomplete evidence. The
-      uncertainty doesn't go away. The useful work is making the tradeoffs clear enough
-      that a team can decide well anyway. In the flagship case below, no option clears
-      every guardrail, so the honest recommendation is an expected-value fallback, not a
-      confident winner.</p>
-    <a class="cta" href="https://beforeyouship.streamlit.app/">Start here: Product
-      Decision Under Uncertainty</a>
+    <p class="primary">I build tools product teams use to decide when the evidence is incomplete: checking the metrics, planning and reading experiments, and making the call when a clean test isn't possible.</p>
+    <p class="thesis">Most product decisions are made on incomplete evidence. The uncertainty won't go away, so the job is to make the tradeoffs clear enough to decide anyway. In the main case below, no option clears every guardrail, so the recommendation is an expected-value fallback with no clear winner.</p>
+    <a class="cta" href="https://beforeyouship.streamlit.app/">Start here: Product Decision Under Uncertainty</a>
     <span class="wake-note">live app · wakes in about 10 seconds</span>
     <div class="links">
       <a href="mailto:tomasz.solis@gmail.com">tomasz.solis@gmail.com</a>
       <a href="https://www.linkedin.com/in/tomaszsolis">LinkedIn</a>
     </div>
-    <span class="wake-note">Open to Senior/Staff Product Data Scientist &amp; Decision
-      Science roles.</span>
-    <blockquote class="recruiter-line">Product Decision Scientist. I build the systems
-      product teams use to decide under uncertainty: measurement readiness,
-      experimentation design, and decision analysis when the evidence is incomplete. I
-      work on the decision system rather than one-off analyses.</blockquote>
+    <span class="wake-note">Open to Senior/Staff Product Data Scientist and Decision Science roles.</span>
+    <blockquote class="recruiter-line">Product Decision Scientist. I build the tools product teams use to decide with incomplete evidence: metric readiness, experiment design and decision analysis. I build decision systems, not one-off analyses.</blockquote>
   </section>
 
   <section class="system">
     <h2>The system</h2>
-    <p>Three questions organize the portfolio, and together they trace one product
-      decision from start to finish. Measure, test, decide. The three headline projects
-      below map onto those three questions.</p>
+    <p>The three headline projects follow one product decision from start to finish. Measure, test, decide.</p>
     <div class="arc">
       <a class="arc-step" href="#measure">
         <span class="kicker">MEASURE</span>
@@ -334,12 +320,9 @@
 
   <section class="apps">
     <div class="cards">
-
       <article class="card" id="measure">
         <h3><a href="https://github.com/tomasz-solis/measurement-maturity-framework">Measurement Maturity Framework</a></h3>
-        <p class="decision-line">A decision-readiness audit for product metrics. It
-          reports how many of an area's key decisions are backed by trusted, owned,
-          instrumented metrics.</p>
+        <p class="decision-line">Checks whether a product area's metrics are ready to drive decisions. It reports how many key decisions are backed by trusted, owned, instrumented metrics.</p>
         <img src="assets/metricready.png" loading="lazy" alt="Measurement Maturity Framework app screenshot">
         <div class="tags">
           <span class="tag">measurement graph</span>
@@ -348,28 +331,12 @@
           <span class="tag">readiness band</span>
         </div>
         <details>
-          <summary>Catching that a metric isn't decision-ready before it drives a decision.</summary>
-          <p>A product area was about to start steering recurring decisions (targets, planning,
-            ship/hold calls) off a set of metrics that looked finished. The dashboards were
-            polished and the numbers were precise.</p>
-          <p>The instinct in the room was to debate methodology: the right way to define the
-            headline metric. The real risk was structural, not analytical. Some metrics had no
-            clear owner, the SQL lived in someone's notebook rather than anywhere reviewable, and
-            several key decisions weren't backed by a trusted, instrumented metric at all. A
-            polished chart on top of an unowned, untested definition is how a wrong number
-            reaches a board deck before anyone notices.</p>
-          <p>I ran the area through a decision-readiness audit instead of a methodology debate:
-            model it as a measurement graph (metrics, the decisions they feed, the guardrails, the
-            instrumentation, the ownership and review rhythm) and report the decision-centric
-            result, meaning how many of this area's key decisions are backed by trusted, owned,
-            instrumented metrics, reported as a band rather than a false-precise score. The audit
-            counted problems as orphaned metrics, missing owners, and decisions with no metric,
-            not as a metric tally.</p>
-          <p>The team stopped arguing definitions and fixed the cheap structural gaps first:
-            ownership, written-down SQL, basic tests. The readiness gaps got closed while they
-            were still cheap, instead of surfacing live in a planning meeting.</p>
-          <p>Next time I'd run the audit at the start of the planning cycle, before the metrics
-            were wired into targets.</p>
+          <summary>Catching that a metric isn't ready before it drives a decision.</summary>
+          <p>A product area was about to run recurring decisions (targets, planning, ship/hold calls) on metrics that looked finished. The dashboards were polished and the numbers were precise.</p>
+          <p>The room wanted to debate how to define the headline metric. The real risk was structural. Some metrics had no owner, the SQL lived in someone's notebook, and several key decisions had no trusted, instrumented metric behind them at all. A polished chart on an unowned, untested definition is how a wrong number reaches a board deck.</p>
+          <p>I ran a decision-readiness audit in place of the methodology debate. It models the area as a graph of metrics, the decisions they feed, guardrails, instrumentation, owners and review rhythm. It reports how many key decisions are backed by trusted, owned, instrumented metrics, as a band and not a falsely precise score. It counts problems as orphaned metrics, missing owners and decisions with no metric.</p>
+          <p>The team stopped arguing definitions and fixed the cheap structural gaps first: owners, SQL in a reviewable place, basic tests. The gaps closed while they were still cheap, before they surfaced live in a planning meeting.</p>
+          <p>Next time I'd run the audit at the start of the planning cycle, before the metrics were tied to targets.</p>
         </details>
         <div class="links">
           <a href="https://metricready.streamlit.app/">Live app<span class="note">wakes in ~10s</span></a>
@@ -379,9 +346,7 @@
 
       <article class="card" id="test">
         <h3><a href="https://github.com/tomasz-solis/experiment-architect">Experiment Architect</a></h3>
-        <p class="decision-line">A toolkit for planning and reading product experiments:
-          whether a test is feasible at all, which causal fallback to use when it isn't,
-          and whether the evidence is strong enough to ship on.</p>
+        <p class="decision-line">Plans and reads product experiments: is a test feasible, which causal fallback to use when it isn't, and is the evidence strong enough to ship.</p>
         <img src="assets/testarchitect.png" loading="lazy" alt="Experiment Architect app screenshot">
         <div class="tags">
           <span class="tag">A/B sizing &amp; reverse MDE</span>
@@ -391,24 +356,11 @@
         </div>
         <details>
           <summary>Knowing when an experiment is feasible, and when to ship on something other than a p-value.</summary>
-          <p>A team wanted to A/B test a change, but the realistic traffic and baseline rate meant a
-            properly powered test would have run far longer than the decision window. The pressure
-            was to run it anyway and read the result early.</p>
-          <p>Running underpowered and peeking early is the classic way to ship on noise; the result
-            would have been directional at best and misleading at worst. The other option on the
-            table, skipping rigor and going with gut feel, was no better.</p>
-          <p>A reverse-MDE check made the real constraint legible first: the smallest effect this
-            test could detect in the time we had was larger than any effect we'd plausibly see, so
-            a clean A/B was the wrong tool. From there, I scoped the test to a
-            guardrail question it could answer, and framed the ship decision on a Bayesian read
-            (posterior probability of a positive lift, and expected loss if we were wrong) instead
-            of a binary significance verdict. Where randomization wasn't possible at all, the job
-            was to pick the right causal fallback rather than pretend an A/B existed.</p>
-          <p>The decision stopped depending on a test that couldn't deliver in time. We shipped on
-            an explicit, loss-aware rule the team agreed to in advance, with guardrails watched
-            rather than ignored, and everyone understood what we were and weren't sure about.</p>
-          <p>Next time I'd bring the loss-aware framing into planning, not read-out. Agreeing on the
-            acceptable cost of being wrong is much easier before anyone has a result they like.</p>
+          <p>A team wanted to A/B test a change. With realistic traffic and baseline rate, a properly powered test would have run far past the decision date. The pressure was to run it anyway and read it early.</p>
+          <p>Running underpowered and peeking early is the classic way to ship on noise. Skipping rigor and going with gut feel was no better.</p>
+          <p>A reverse MDE check showed the real constraint first: the smallest effect the test could detect in time was bigger than any effect we'd plausibly see, so a clean A/B was the wrong tool. I narrowed the test to a guardrail question it could answer. The ship call used a Bayesian read (probability of a positive lift, and expected loss if wrong) in place of a significant/not significant verdict. Where randomization wasn't possible at all, I picked a causal fallback and didn't pretend an A/B existed.</p>
+          <p>The decision stopped depending on a test that couldn't finish in time. We shipped on a loss-aware rule the team agreed on in advance, watched the guardrails, and everyone knew what we were and weren't sure about.</p>
+          <p>Next time I'd bring the loss-aware framing into planning, not the readout. Agreeing on the acceptable cost of being wrong is much easier before anyone has a result they like.</p>
         </details>
         <div class="links">
           <a href="https://testarchitect.streamlit.app/">Live app<span class="note">wakes in ~10s</span></a>
@@ -418,10 +370,7 @@
 
       <article class="card" id="decide">
         <h3><a href="https://github.com/tomasz-solis/product-decision-under-uncertainty">Product Decision Under Uncertainty</a></h3>
-        <p class="decision-line">Decision analysis for one irreversible platform
-          investment. The output is a recommendation a leadership team can review, plus
-          how far the assumptions would have to be wrong before the recommendation
-          changes.</p>
+        <p class="decision-line">Decision analysis for one irreversible platform investment. It gives a recommendation leadership can review, and how wrong the assumptions would have to be before it changes.</p>
         <img src="assets/beforeyouship.png" loading="lazy" alt="Product Decision Under Uncertainty app screenshot">
         <div class="tags">
           <span class="tag">Monte Carlo simulation</span>
@@ -430,49 +379,26 @@
           <span class="tag">assumption provenance</span>
         </div>
         <details>
-          <summary>Choosing between irreversible options when there's no clean experiment.</summary>
-          <p>A team faced a set of mutually exclusive, hard-to-reverse options under a fixed
-            deadline. There was no way to run a clean experiment first. The choice had to be made
-            on assumptions, and once made it couldn't be cheaply undone.</p>
-          <p>The default was a business case with one payoff number per option, maybe three if the
-            author was careful. That framing quietly assumed everyone would trade expected value
-            against tail risk one-for-one, and it hid the fact that the options had very different
-            downside shapes. The debate kept circling the point estimates, which were the least
-            trustworthy numbers in the room.</p>
-          <p>I reframed the choice as a decision under uncertainty: explicit, reviewable
-            assumptions, and a Monte Carlo model of the joint world instead of a spreadsheet of
-            midpoints. The part that moved people was a guardrail policy plus a frontier
-            showing how far the assumptions would have to be wrong before the recommendation
-            flipped. No option cleared every guardrail, so the honest recommendation was an
-            explicit expected-value fallback rather than a confident winner.</p>
-          <p>The conversation moved off whose point estimate was right and onto which assumptions
-            the decision actually turned on, and what guardrails would make a choice safe enough
-            to commit to. The recommendation carried its own list of what would change our mind,
-            which is what let leadership sign off.</p>
-          <p>Next time I'd elicit the guardrail thresholds from stakeholders before showing any
-            result. Anchoring the risk appetite first would have shortened the debate and made the
-            fallback land as a finding rather than a surprise.</p>
+          <summary>Choosing between irreversible options with no clean experiment.</summary>
+          <p>A team had to pick one of several hard-to-reverse options before a fixed deadline. There was no way to run an experiment first, and the choice couldn't be cheaply undone.</p>
+          <p>The usual business case gives one payoff number per option, three if the author is careful. That assumes everyone trades expected value against tail risk one for one, and it hides how different the downsides are. The debate kept circling the point estimates, the least trustworthy numbers in the room.</p>
+          <p>I set it up as a decision under uncertainty: written, reviewable assumptions and a Monte Carlo model of all of them together, in place of a spreadsheet of midpoints. What moved people was a guardrail policy and a frontier showing how wrong the assumptions would have to be before the recommendation flipped. No option cleared every guardrail, so the honest answer was an explicit expected-value fallback with no clear winner.</p>
+          <p>The discussion moved from whose estimate was right to which assumptions the decision depended on and which guardrails would make a choice safe enough. The recommendation came with its own list of what would change our mind, and that is what got leadership to sign off.</p>
+          <p>Next time I'd get the guardrail thresholds from stakeholders before showing any result. Agreeing on risk appetite first would have shortened the debate and made the fallback look like a finding, not a surprise.</p>
         </details>
         <div class="links">
           <a href="https://beforeyouship.streamlit.app/">Live app<span class="note">wakes in ~10s</span></a>
           <a href="https://github.com/tomasz-solis/product-decision-under-uncertainty/blob/main/NARRATIVE.md">Written case</a>
         </div>
       </article>
-
     </div>
-
-    <p class="nda">This is the reusable engine. The production versions ran against real OKRs,
-      telemetry, and stakeholders I can't publish. What's public is the generalized version,
-      and generalizing it well was harder than the original build.</p>
+    <p class="nda">This is the reusable engine. The production versions ran on real OKRs, telemetry and stakeholders I can't publish. Generalizing it well was harder than the original build.</p>
   </section>
 
   <section class="read-one">
     <div class="box">
       <h2>If you read one thing, read Product Decision Under Uncertainty</h2>
-      <p>In the current published run, no option clears the guardrails, so the policy
-        falls back to expected value. That is the interesting result: an honest
-        expected-value fallback with its guardrail failures shown, rather than a
-        confident winner.</p>
+      <p>In the current published run, no option clears the guardrails, so the policy falls back to expected value and shows which guardrails each option fails. That honest fallback is the interesting result.</p>
       <div class="links">
         <a href="https://beforeyouship.streamlit.app/">Live app<span class="note">wakes in ~10s</span></a>
         <a href="https://github.com/tomasz-solis/product-decision-under-uncertainty/blob/main/NARRATIVE.md">NARRATIVE.md</a>
@@ -485,34 +411,22 @@
     <div class="role-cols">
       <div>
         <h3>Product Data Scientist / Decision Scientist</h3>
-        <p><a href="#test">Experiment Architect</a>, then <a href="#decide">Product
-          Decision Under Uncertainty</a>, then
-          <a href="https://github.com/tomasz-solis/public-signals-mislead">Public Signals
-          Mislead</a>.</p>
+        <p><a href="#test">Experiment Architect</a>, then <a href="#decide">Product Decision Under Uncertainty</a>, then <a href="https://github.com/tomasz-solis/public-signals-mislead">Public Signals Mislead</a>.</p>
       </div>
       <div>
         <h3>Staff / Principal Product Analyst</h3>
-        <p><a href="#decide">Product Decision Under Uncertainty</a>, then
-          <a href="#measure">Measurement Maturity Framework</a>, then
-          <a href="https://github.com/tomasz-solis/public-signals-mislead">Public Signals
-          Mislead</a>.</p>
+        <p><a href="#decide">Product Decision Under Uncertainty</a>, then <a href="#measure">Measurement Maturity Framework</a>, then <a href="https://github.com/tomasz-solis/public-signals-mislead">Public Signals Mislead</a>.</p>
       </div>
       <div>
         <h3>Applied ML / Decision Systems</h3>
-        <p><a href="https://github.com/tomasz-solis/trackside-labs">Trackside Labs</a>,
-          then <a href="#decide">Product Decision Under Uncertainty</a>, then
-          <a href="https://github.com/tomasz-solis/dial-in">Dial In</a>.</p>
+        <p><a href="https://github.com/tomasz-solis/trackside-labs">Trackside Labs</a>, then <a href="#decide">Product Decision Under Uncertainty</a>, then <a href="https://github.com/tomasz-solis/dial-in">Dial In</a>.</p>
       </div>
     </div>
   </section>
 
   <section class="reuse">
-    <h2>A note on reuse</h2>
-    <p>These are tools other people can operate, not one-off analyses. Before You Ship
-      takes your own costs, volumes, and guardrail thresholds through a config template
-      and runs your case. Test Architect plans and reads your experiments. MetricReady
-      (the Measurement Maturity Framework app) audits whether your metric pack is ready
-      to steer decisions.</p>
+    <h2>Use them on your own case</h2>
+    <p>Before You Ship runs your own costs, volumes and guardrail thresholds from a config template. Test Architect plans and reads your experiments. MetricReady (the Measurement Maturity Framework app) checks whether your metrics are ready to drive decisions.</p>
   </section>
 
   <footer>
@@ -521,11 +435,8 @@
       <a href="https://www.linkedin.com/in/tomaszsolis">LinkedIn</a> ·
       <a href="https://github.com/tomasz-solis/product-decision-lab">Full index of the work</a>
     </div>
-    <p class="footnote">Also in the index: product-referee, an agent-orchestrated
-      experiment-decision pipeline. It stays out of the headline arc because it overlaps
-      Experiment Architect's ship/hold logic.</p>
+    <p class="footnote">Also in the index: product-referee, an agent-run pipeline for experiment decisions. It overlaps Experiment Architect's ship/hold logic, so it stays out of the headline three.</p>
   </footer>
-
 </main>
 </body>
 </html>

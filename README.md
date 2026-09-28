@@ -1,149 +1,76 @@
 # Product Decision Lab
 
-A guided index to my public work in product data science. I work on the
-decision layer of product analytics: measurement readiness, experimentation and
-causal inference, and decision analysis when the evidence is incomplete.
+An index to my public work in product data science. I work on the decision layer of product analytics: can we trust the metrics, how do we get evidence, and how do we decide when the evidence is incomplete.
 
-The projects here are not isolated technical demos. Each one starts from a
-decision a product team has to make, states its assumptions, quantifies the
-uncertainty, tests the claims that can be tested, and ends with something the
-team could operate without me.
+Each project starts from a decision a product team has to make. It states the assumptions, puts numbers on the uncertainty, tests what can be tested, and ends with something the team can run without me.
 
-## The thesis
+## The idea
 
-Most product decisions are made on incomplete evidence. There is often no clean
-experiment, the metrics don't answer the real question, and the business case
-rests on assumptions nobody wrote down. The uncertainty doesn't go away. The
-useful work is making the tradeoffs clear enough that a team can decide well
-anyway.
+Most product decisions are made on incomplete evidence. Often there is no clean experiment, the metrics don't answer the real question, and the business case rests on assumptions nobody wrote down. The uncertainty stays. The useful work is making the tradeoffs clear enough to decide anyway.
 
-Three questions organize the portfolio, and together they trace one product
-decision from start to finish:
+The three headline projects follow one decision from start to finish:
 
-1. **Can we trust our metrics enough to decide?** (measurement readiness)
-2. **How do we get evidence when experiments are imperfect?** (experimentation
-   and causal inference)
-3. **How do we decide when the evidence is still incomplete?** (decision
-   analysis under uncertainty)
+1. Can we trust our metrics enough to decide? (Measurement Maturity Framework)
+2. How do we get evidence when experiments are imperfect? (Experiment Architect)
+3. How do we decide when the evidence is still incomplete? (Product Decision Under Uncertainty)
 
-Measure, test, decide. The three headline projects below map onto those
-questions.
-
----
+Measure, test, decide.
 
 ## Headline projects
 
 ### Product Decision Under Uncertainty
-[Repo](https://github.com/tomasz-solis/product-decision-under-uncertainty) ·
-[Live app](https://beforeyouship.streamlit.app/)
 
-A decision-analysis case study for one irreversible platform investment. It
-models the competing options with Monte Carlo simulation, tracked assumption
-provenance, correlated risk, an explicit guardrail policy, and a policy
-frontier. The output is a recommendation a leadership team can review, plus the
-answer point estimates can't give: how far the assumptions would have to be
-wrong before the recommendation changes.
+[Repo](https://github.com/tomasz-solis/product-decision-under-uncertainty) · [Live app](https://beforeyouship.streamlit.app/)
+
+Decision analysis for one irreversible platform investment. A Monte Carlo model compares the options with tracked assumptions, correlated risks, a guardrail policy and a policy frontier. The output is a recommendation leadership can review, plus how wrong the assumptions would have to be before the recommendation changes.
 
 ### Experiment Architect
-[Repo](https://github.com/tomasz-solis/experiment-architect) ·
-[Live app](https://testarchitect.streamlit.app/)
 
-A toolkit for planning and reading product experiments: A/B sizing, reverse
-MDE, causal method selection, difference-in-differences and regression
-discontinuity with their diagnostics, and both frequentist and Bayesian
-analysis with loss-aware ship/hold decisions. It covers the calls that come
-before and after the arithmetic: whether an experiment is feasible at all,
-which causal fallback to use when it isn't, and whether the evidence is strong
-enough to ship on.
+[Repo](https://github.com/tomasz-solis/experiment-architect) · [Live app](https://testarchitect.streamlit.app/)
+
+Plans and reads product experiments: A/B sizing, reverse MDE, causal method selection, difference-in-differences and regression discontinuity with diagnostics, and frequentist and Bayesian analysis with loss-aware ship/hold calls. It answers whether a test is feasible, which causal fallback to use when it isn't, and whether the evidence is strong enough to ship.
 
 ### Measurement Maturity Framework
-[Repo](https://github.com/tomasz-solis/measurement-maturity-framework) ·
-[Live app](https://metricready.streamlit.app/)
 
-A decision-readiness audit for product metrics. It models a product area as a
-measurement graph (metrics, the decisions they feed, guardrails,
-instrumentation, ownership, review rhythm) and reports how many of the area's
-key decisions are backed by trusted, owned, instrumented metrics. The failure
-modes it counts are orphaned metrics, missing owners, and decisions with no
-metric behind them.
+[Repo](https://github.com/tomasz-solis/measurement-maturity-framework) · [Live app](https://metricready.streamlit.app/)
 
----
+Checks whether a product area's metrics are ready to drive decisions. It models the area as a graph of metrics, the decisions they feed, guardrails, instrumentation, owners and review rhythm. It reports how many key decisions are backed by trusted, owned, instrumented metrics, and counts orphaned metrics, missing owners and decisions with no metric.
 
-## The rest of the portfolio
+## Other projects
 
-The three above are the spine. These show the same thinking in other settings.
+- [Trackside Labs](https://github.com/tomasz-solis/trackside-labs): live Formula 1 predictions that update after every session of a race weekend. Forecasting on sparse, fast-changing data, with calibration and evaluation built in.
+- [Public Signals Mislead](https://github.com/tomasz-solis/public-signals-mislead): why search interest and online sentiment should start an investigation instead of driving a decision. A signal is not the outcome it stands for.
+- [Dial In](https://github.com/tomasz-solis/dial-in): prep planning for a café with uncertain demand, where stockouts hide real demand and waste is expensive.
 
-- **[Trackside Labs](https://github.com/tomasz-solis/trackside-labs)**: a live
-  Formula 1 prediction system that updates as each race weekend produces new
-  evidence. Applied ML and forecasting under sparse, fast-changing signals,
-  with calibration and evaluation built in.
-- **[Public Signals Mislead](https://github.com/tomasz-solis/public-signals-mislead)**:
-  a strategy case study on why public signals (search interest, online
-  sentiment) should trigger investigation rather than drive decisions. The core
-  distinction is between a signal and the outcome it is taken to stand for.
-- **[Dial In](https://github.com/tomasz-solis/dial-in)**: a small
-  operator-facing tool for café prep planning under uncertain demand, where
-  stockouts hide true demand and waste is costly.
+Also here: [product-referee](https://github.com/tomasz-solis/product-referee), an agent-run pipeline for experiment decisions, and a few earlier causal inference studies listed in the map below.
 
-Also here: an agent-orchestrated experiment-decision pipeline
-([product-referee](https://github.com/tomasz-solis/product-referee)), and a few
-earlier causal-inference studies listed in the map below.
+## Where to start
 
----
+With five minutes, read Product Decision Under Uncertainty first. It is the clearest example of decision science applied to a senior product call. Then Experiment Architect, then Measurement Maturity Framework.
 
-## How I'd read it
+By role:
 
-If you have five minutes:
-
-1. **Product Decision Under Uncertainty**, the clearest example of decision
-   science applied to a senior product call.
-2. **Experiment Architect** for experimentation and causal product-data work.
-3. **Measurement Maturity Framework** for reusable analytical systems that
-   others can operate.
-
-By the kind of role:
-
-- **Product Data Scientist / Decision Scientist:** Experiment Architect, then
-  Product Decision Under Uncertainty, then Public Signals Mislead.
-- **Staff / Principal Product Analyst:** Product Decision Under Uncertainty,
-  then Measurement Maturity Framework, then Public Signals Mislead.
-- **Applied ML / Decision Systems:** Trackside Labs, then Product Decision
-  Under Uncertainty, then Dial In.
-
----
+| Role | Read in this order |
+|---|---|
+| Product Data Scientist / Decision Scientist | Experiment Architect, Product Decision Under Uncertainty, Public Signals Mislead |
+| Staff / Principal Product Analyst | Product Decision Under Uncertainty, Measurement Maturity Framework, Public Signals Mislead |
+| Applied ML / Decision Systems | Trackside Labs, Product Decision Under Uncertainty, Dial In |
 
 ## How I work
 
-A few patterns run through all of it.
+- Define the decision before picking the method: what will this analysis inform, and what would change our mind?
+- Keep signals and outcomes apart. Search interest is not adoption, backlash is not churn, and statistical significance is not business value.
+- Write the assumptions down so people can argue with them.
+- Treat uncertainty as an input: which assumptions drive the call, where the downside is, what evidence would change it.
+- End on a policy: ship if, hold if, test if, roll back if. It has to be explicit enough to review.
 
-- Define the decision before the method. The first question is what decision
-  the analysis will inform, and what would change our mind.
-- Keep signals and outcomes separate. Search interest is not adoption, backlash
-  is not churn, dashboard usage is not decision quality, and statistical
-  significance is not business value.
-- Make assumptions reviewable. Incomplete evidence makes assumptions
-  unavoidable, so the goal is to write them down and make them easy to argue
-  with.
-- Treat uncertainty as an input. Which assumptions drive the recommendation,
-  where the downside sits, and what evidence would change the call.
-- End on a policy: ship if, hold if, test if, roll back if. It doesn't have to
-  be perfect, but it has to be explicit enough to review.
+## What's public
 
----
-
-## What's public, and what isn't
-
-These projects are built on synthetic and public data, and they are generalized
-on purpose. The production versions ran against real OKRs, telemetry, and
-stakeholders that NDAs keep private. What's public here is the reusable engine,
-and generalizing it well was harder than the original builds. Where a project
-uses a public dataset, it says so and explains what it is standing in for.
-
----
+These projects use synthetic and public data, and they are generalized on purpose. The production versions ran against real OKRs, telemetry and stakeholders covered by NDAs. What's public is the reusable engine, and generalizing it well was harder than the original builds. Where a project uses a public dataset, it says what the data stands in for.
 
 ## Repository map
 
-```
+```text
 product-decision-lab
 ├── decision science
 │   ├── product-decision-under-uncertainty
@@ -161,15 +88,9 @@ product-decision-lab
     └── decant
 ```
 
----
-
 ## About me
 
-I'm a senior product data scientist working on the decision layer of product
-analytics: experimentation, causal inference, and decision analysis under
-uncertainty. The problems I look for are the ones where the signal is noisy,
-the data is incomplete, and the right answer is a decision system rather than
-a dashboard.
+Senior product data scientist. I work on experimentation, causal inference and decision analysis, mostly on problems with noisy signals and incomplete data where the answer is a decision rule, not a dashboard.
 
 - GitHub: [github.com/tomasz-solis](https://github.com/tomasz-solis)
 - LinkedIn: [linkedin.com/in/tomaszsolis](https://www.linkedin.com/in/tomaszsolis)

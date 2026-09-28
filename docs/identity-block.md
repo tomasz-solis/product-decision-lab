@@ -1,106 +1,74 @@
 # Identity and copy deck
 
-This file exists to make my level and focus clear in the first few seconds
-someone spends on the lab, on LinkedIn, or on a CV. Every line leads with the
-decision the work improves rather than the method behind it.
+Paste-ready lines for the lab, LinkedIn and the CV. Each one leads with the decision the work improves, then the method.
 
-One deliberate split: the lab is where I stand out, so it leads with the niche
-title. The CV and LinkedIn use safer, more searchable titles, because those
-surfaces get filtered by recruiters and keyword tools.
+The lab uses the niche title because that's where I stand out. The CV and LinkedIn use safer, searchable titles because recruiters and keyword filters screen those.
 
 ## Positioning
 
-- **Lab / portfolio:** Product Decision Scientist.
-- **CV / LinkedIn:** Senior Product Data Scientist, with a specialization line:
-  Decision Science, Experimentation, Causal Inference. Keep "Analyst" reachable
-  in the body text for the many EU and remote roles still titled that way.
-- Systems thinking is the through-line. It shows up in the work, not in the
-  title.
+| Surface | Title |
+|---|---|
+| Lab / portfolio | Product Decision Scientist |
+| CV / LinkedIn | Senior Product Data Scientist, with the line "Decision Science, Experimentation, Causal Inference" |
 
-Why Product Decision Scientist and not just Data Scientist: it describes
-applying quantitative methods to decisions, which is what I actually do,
-without implying production ML work I don't do. It is both the more accurate
-title and the more distinctive one.
+Keep "Analyst" somewhere in the CV and LinkedIn body text. Many EU and remote roles still use that title. Systems thinking shows in the work, not the title.
 
----
+Why Product Decision Scientist over Data Scientist: it describes what I do (quantitative methods applied to decisions) without implying production ML work I don't do. It is more accurate and easier to remember.
 
-## 1. Lab hero (above the fold)
+## 1. Lab hero
 
-Primary:
+Main line:
 
-> I build the systems product teams use to decide under uncertainty:
-> measurement readiness, experimentation, and decision analysis for the common
-> case where the experiment is imperfect and a call still has to be made.
+> I build tools product teams use to decide when the evidence is incomplete: checking the metrics, planning and reading experiments, and making the call when a clean test isn't possible.
 
-Short version, for tight spaces:
+Short version:
 
-> I build the decision systems product teams rely on when the evidence is incomplete.
+> I build decision tools for product teams working with incomplete evidence.
 
-Thesis line, as a sub-head:
+Thesis line under the heading:
 
-> Most product decisions are made on incomplete evidence. The uncertainty
-> doesn't go away. The useful work is making the tradeoffs clear enough that a
-> team can decide well anyway.
+> Most product decisions are made on incomplete evidence. The uncertainty won't go away, so the job is to make the tradeoffs clear enough to decide anyway.
 
-## 2. Recruiter line (paste-ready)
+## 2. Recruiter line
 
-> Product Decision Scientist. I build the systems product teams use to decide
-> under uncertainty: measurement readiness, experimentation design, and decision
-> analysis when the evidence is incomplete. I work on the decision system rather
-> than one-off analyses.
+> Product Decision Scientist. I build the tools product teams use to decide with incomplete evidence: metric readiness, experiment design and decision analysis. I build decision systems, not one-off analyses.
 
-Safer variant for roles titled Data Scientist or Analyst:
+For roles titled Data Scientist or Analyst:
 
-> Senior Product Data Scientist, Decision Science. Experimentation, causal inference,
-> and decision analysis for product teams operating under uncertainty.
+> Senior Product Data Scientist, Decision Science. Experimentation, causal inference and decision analysis for product teams.
 
-## 3. LinkedIn headline (~220 char limit)
+## 3. LinkedIn headline (about 220 characters max)
 
-- `Senior Product Data Scientist · Decision Science, Experimentation, Causal Inference · helping product teams decide well under uncertainty`
-- `Product Decision Scientist · experimentation, causal inference, decision analysis · turning incomplete evidence into decisions`
+- `Senior Product Data Scientist · Decision Science, Experimentation, Causal Inference · helping product teams decide with incomplete evidence`
+- `Product Decision Scientist · experimentation, causal inference, decision analysis`
 
-## 4. LinkedIn "About" — opening
+## 4. LinkedIn About, opening
 
-> I help product teams decide under uncertainty. Not dashboards but decision
-> systems: measurement readiness, experimentation, and decision analysis for
-> the common case where the experiment is imperfect and a call still has to be
-> made.
+> I help product teams decide when the evidence is incomplete. I build decision systems: metric readiness checks, experiment design, and decision analysis for when a clean experiment isn't possible and a call still has to be made.
 >
-> My public work is a small lab of working tools that show the approach. The
-> production versions are covered by NDAs, so what is public is the reusable
-> engine, generalized on purpose so the method is visible without the
-> proprietary data.
+> My public work is a small lab of working tools. The production versions are under NDA, so what's public is the reusable engine, generalized so the method shows without the private data.
 > → [link to lab]
 
-## 5. GitHub profile README — top block
+## 5. GitHub profile README, top block
 
 ```markdown
-### I build the systems product teams use to decide under uncertainty.
+### I build tools product teams use to decide when the evidence is incomplete.
 
-Measurement readiness · experimentation · decision analysis when the evidence is incomplete.
+Metric readiness · experimentation · decision analysis.
 
-**Start here: [Product Decision Lab](link)**, a guided index to the work, by role.
+**Start here: [Product Decision Lab](link)**, an index to the work by role.
 
-The headline projects are working tools, generalized from real engagements I can't
-publish. Below them, the same decision-thinking at lower stakes (F1, café demand, wine).
+The headline projects are working tools, generalized from real work I can't publish. Below them, the same thinking at lower stakes (F1, café demand, wine).
 ```
 
-## 6. CV one-liner (under the name)
+## 6. CV line under the name
 
 > Senior Product Data Scientist → Product Decision Scientist · Product Decision Lab: `link`
 
----
+## NDA note
 
-## The NDA framing (use it the same way everywhere)
+Use it once on the lab page and on each headline app. It explains why the public work is a clean, generalized engine and not a live deployment:
 
-Say this plainly on each headline app and once on the lab page. It explains why
-the public work looks like a clean, generalized engine rather than a real
-deployment:
+> This is the reusable engine. The production versions ran on real OKRs, telemetry and stakeholders I can't publish. Generalizing it well was harder than the original build.
 
-> This is the reusable engine. The production versions ran against real OKRs,
-> telemetry, and stakeholders I can't publish. What's public is the generalized
-> version, and generalizing it well was harder than the original build.
-
-The paragraph tells the reader that the public work comes from real
-engagements, and claims the generalization as a skill in itself, without naming
-an employer.
+It tells the reader the work comes from real projects, without naming an employer.
