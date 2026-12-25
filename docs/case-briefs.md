@@ -29,7 +29,7 @@ A team has to pick one of several hard-to-reverse options before a fixed deadlin
 
 The usual business case gives one payoff number per option, three if the author is careful. That treats everyone as indifferent to risk, and it hides how different the downsides are. The debate circles the point estimates, the least trustworthy numbers in the room.
 
-The app sets it up as a decision under uncertainty: written, reviewable assumptions and a Monte Carlo model of all of them together, in place of a spreadsheet of midpoints. A guardrail policy sets the limits, and the page shows how far those limits would have to move to change the call. In the published run no option clears every guardrail, so the recommendation is an explicit expected-value fallback.
+The app sets it up as a decision under uncertainty: written, reviewable assumptions and a Monte Carlo model of all of them together, in place of a spreadsheet of midpoints. A guardrail policy sets the limits, and the page shows which limits and which assumptions would change the call. In the published run no option clears every guardrail, so the recommendation is an explicit expected-value fallback.
 
 The discussion can then move from whose estimate is right to which assumptions the decision depends on and which guardrails make a choice safe enough. The recommendation comes with its own list of what would change it.
 

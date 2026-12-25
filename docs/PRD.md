@@ -1,6 +1,6 @@
 # PRD: Product Decision Lab landing page
 
-Author: Tomasz Solis. Status: draft v0.3. Last updated: 2026-07-05.
+Author: Tomasz Solis. Status: draft v0.4. Last updated: 2026-12-25.
 
 Related: [`identity-block.md`](identity-block.md) (copy) and [`case-briefs.md`](case-briefs.md) (the "in practice" stories). Decisions are in section 3, open questions in section 11.
 
@@ -29,7 +29,7 @@ The work already wins step 3. The page fixes steps 1, 2 and 4, which are framing
 - Three headline apps, read as one flow: Measurement Maturity (can we trust the metrics?), Experiment Architect (how do we get evidence?), Decision Under Uncertainty (how do we decide with incomplete evidence?). Measure, test, decide.
 - `product-referee` is a footnote. It overlaps Experiment Architect's ship/hold logic and would blur the flow.
 - The page stays thin and the apps stay deep. A wrapper that looks like the main work hurts a senior candidate.
-- The data note is plain and appears once, after the app cards. The page never names an employer.
+- The data note is plain and appears once, under Measure, Test, Decide. The page never names an employer.
 - Product Decision Under Uncertainty is the one thing to read first.
 - Host (decided 2026-07-04): GitHub Pages, deployed from the `main` branch root, at `tomasz-solis.github.io/product-decision-lab`. A custom domain can be added later.
 - Repos outside the main theme stay off the page (decided 2026-07-04). The footer links to the full README index.
@@ -70,21 +70,20 @@ The one number that matters is replies and interview invites per batch of outrea
 ## 7. Page structure
 
 1. Hero: name, title, thesis line, and a "Start here" link to Product Decision Under Uncertainty.
-2. The system: the three apps as one diagram, one sentence each on the decision it improves. This is the centerpiece.
-3. Three app cards (spec in section 8).
-4. Read one thing: Decision Under Uncertainty, and why "no option clears the guardrails" is the interesting result.
-5. Routes by role: three short columns, same paths as the README.
-6. Reuse: one paragraph saying other people can run these tools on their own inputs.
-7. Footer: GitHub, LinkedIn, the full README index, the `product-referee` footnote.
+2. Measure, Test, Decide: the three words as the headline and the page's navigation. Each has its question and its tool's published answer. This is the centerpiece.
+3. One section per app (spec in section 8). Decision Under Uncertainty carries the "read this one" line.
+4. Routes by role: three ruled rows, same paths as the README.
+5. Reuse: one paragraph saying other people can run these tools on their own inputs.
+6. Footer: GitHub, LinkedIn, the full README index, the `product-referee` footnote.
 
-## 8. App card spec
+## 8. App section spec
 
 - One plain line on the decision it improves. No feature list.
-- An "In practice" box with the anonymized case brief.
+- The case brief, closed by default and labelled as illustrative.
 - Two links: the live app and the written case (the fallback).
-- A screenshot that shows even when the app is asleep.
-- Three or four method tags.
-- A small "wakes in about 10s" note on the live link.
+- The app's published result, set in type: a table, bars to scale or a range chart. It shows when the app is asleep and doesn't go stale when an app's look changes.
+- One line of methods.
+- A small "may take a moment to wake" note on the live link.
 - Optional: a short walkthrough clip.
 
 ## 9. Requirements
@@ -122,7 +121,7 @@ Q1, Q2, Q3 and Q5 are answered in section 3.
 ## 12. Milestones
 
 1. ~~Lock the thesis and the three-app copy.~~ Done (`identity-block.md`).
-2. ~~Write the three case briefs.~~ Drafted with edit points (`case-briefs.md`). The real anonymized details are still to fill in.
+2. ~~Write the three case briefs.~~ Done as illustrative scenarios (`case-briefs.md`).
 3. ~~Take screenshots and confirm a fallback per app.~~ Done (`assets/`, all three fallback links checked).
 4. ~~Build the page.~~ Done (`index.html`).
 5. Keep all three apps awake and check links. The workflow is in place. Links and fallbacks were checked by hand (there is no link checker). Check the first scheduled runs after deploy.
@@ -132,6 +131,7 @@ Q1, Q2, Q3 and Q5 are answered in section 3.
 
 ## Changelog
 
+- v0.4 (2026-12-25): page rebuilt in the shared design of the three apps (paper, ink, one orange mark). Results set in type replace the screenshots. The duplicate recruiter line is gone.
 - v0.3 (2026-07-05): page built (index.html, screenshots, keep-awake workflow) and ready for GitHub Pages. Q1 to Q3 and Q5 answered and moved to section 3. Prose pass.
 - v0.2 (2026-07-02): positioning set to Product Decision Scientist. Prose pass.
 - v0.1 (2026-06-28): first draft. Goal set to getting the interview. Three-app flow and `product-referee` as a footnote decided. Copy and case brief docs created.

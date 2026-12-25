@@ -8,7 +8,7 @@ Each project starts from a decision a product team has to make. It states the as
 
 Most product decisions are made on incomplete evidence. Often there is no clean experiment, the metrics don't answer the real question, and the business case rests on assumptions nobody wrote down. The uncertainty stays. The useful work is making the tradeoffs clear enough to decide anyway.
 
-The three headline projects follow one decision from start to finish:
+Three separate tools cover three questions a product team meets in order. Each runs its own example:
 
 1. Can we trust our metrics enough to decide? (Measurement Maturity Framework)
 2. How do we get evidence when experiments are imperfect? (Experiment Architect)
@@ -22,7 +22,7 @@ Measure, test, decide.
 
 [Repo](https://github.com/tomasz-solis/product-decision-under-uncertainty) · [Live app](https://beforeyouship.streamlit.app/)
 
-Decision analysis for one irreversible platform investment. A Monte Carlo model compares the options with tracked assumptions, correlated risks, a guardrail policy and a policy frontier. The output is a recommendation leadership can review, plus how wrong the assumptions would have to be before the recommendation changes.
+Decision analysis for one irreversible platform investment. A Monte Carlo model compares the options with tracked assumptions, correlated risks, a guardrail policy and a policy frontier. The output is a recommendation leadership can review, plus the limits and assumptions that would change it.
 
 ### Experiment Architect
 
@@ -34,7 +34,7 @@ Plans and reads product experiments: A/B sizing, reverse MDE, causal method sele
 
 [Repo](https://github.com/tomasz-solis/measurement-maturity-framework) · [Live app](https://metricready.streamlit.app/)
 
-Checks whether a product area's metrics are ready to drive decisions. It models the area as a graph of metrics, the decisions they feed, guardrails, instrumentation, owners and review rhythm. It reports how many key decisions are backed by trusted, owned, instrumented metrics, and counts orphaned metrics, missing owners and decisions with no metric.
+Checks whether a product area's metrics are ready to drive decisions. It models the area as a graph of metrics, the decisions they feed, guardrails, instrumentation, owners and review rhythm. It reports how many key decisions have trusted, owned, instrumented metrics, guardrails and a review rhythm behind them, and counts orphaned metrics, missing owners and decisions with no metric.
 
 ## Other projects
 

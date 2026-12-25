@@ -8,6 +8,9 @@
 <link rel="canonical" href="https://tomasz-solis.github.io/product-decision-lab/">
 
 <!-- Icons -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400..600&family=Hanken+Grotesk:wght@300..800&display=swap">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="180x180" href="assets/favicon-180.png">
 <link rel="apple-touch-icon" href="assets/favicon-180.png">
@@ -27,309 +30,284 @@
 <!-- Twitter / X -->
 <meta name="twitter:card" content="summary_large_image">
 <style>
+  /* Values from the shared Product Decision Lab tokens (theme-tokens.css in each app). */
   :root {
-    --ds-blue: #4f6dff;
-    --ds-blue-strong: #3a56e0;
-    --ds-blue-soft: rgba(79, 109, 255, 0.12);
-    --ds-ink: #10131a;
-    --ds-muted: #646c79;
-    --ds-bg: #eff2f7;
-    --ds-card-bg: rgba(255, 255, 255, 0.80);
-    --ds-card-border: rgba(16, 19, 26, 0.08);
-    --ds-font-sans: "Avenir Next", "Segoe UI", "Helvetica Neue", system-ui, -apple-system, sans-serif;
-    --ds-radius-card: 24px;
-    --ds-radius-pill: 999px;
+    color-scheme: light;
+    --paper: #f1f2f2;
+    --ink: #15171a;
+    --mute: #5b6068;
+    --rule: #c6c9cc;
+    --mark: #f2600c; /* one thing per view, always behind or beside ink text */
+    --sans: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --mono: "Azeret Mono", ui-monospace, "Cascadia Mono", monospace;
+    --aside: minmax(0, 5fr) minmax(0, 7fr);
   }
 
   * { box-sizing: border-box; }
-
+  html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    background: var(--ds-bg);
-    color: var(--ds-ink);
-    font-family: var(--ds-font-sans);
-    line-height: 1.55;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1rem/1.55 var(--sans);
+    -webkit-font-smoothing: antialiased;
   }
-
-  main {
-    max-width: 1080px;
+  main, .masthead, footer {
+    max-width: 1280px;
     margin: 0 auto;
-    padding: 0 1.25rem;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
   }
+  h1, h2, h3, p, dl, dd, ol { margin: 0; }
+  p { max-width: 66ch; text-wrap: pretty; }
+  h2, h3 { text-wrap: balance; }
+  a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :is(a, summary):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .mute { color: var(--mute); }
+  .mark { background: var(--mark); color: var(--ink); padding: 0 0.2em; white-space: nowrap; }
 
-  a { color: var(--ds-blue-strong); }
-
-  h1, h2, h3 { line-height: 1.2; }
-
-  /* Hero */
-  .hero {
-    padding: 3rem 0 2rem;
-  }
-  .hero h1 {
-    margin: 0 0 0.15rem;
-    font-size: 2.1rem;
-  }
-  .hero .title {
-    margin: 0 0 1rem;
-    color: var(--ds-blue-strong);
-    font-weight: 600;
-    font-size: 1.1rem;
-  }
-  .hero .primary {
-    max-width: 720px;
-    margin: 0 0 1rem;
-    font-size: 1.05rem;
-  }
-  .hero .thesis {
-    max-width: 720px;
-    margin: 0 0 1.25rem;
-    color: var(--ds-muted);
-    font-size: 1rem;
-  }
-  .cta {
-    display: inline-block;
-    background: var(--ds-blue);
-    color: #fff;
-    padding: 0.75rem 1.5rem;
-    border-radius: var(--ds-radius-pill);
-    text-decoration: none;
-    font-weight: 600;
-  }
-  .cta:hover { background: var(--ds-blue-strong); }
-  .wake-note {
-    display: block;
-    margin-top: 0.5rem;
-    color: var(--ds-muted);
-    font-size: 0.85rem;
-  }
-  .hero .links { margin: 0.85rem 0 0.35rem; }
-  .hero blockquote.recruiter-line {
-    margin: 1rem 0 0;
-    max-width: 720px;
-    padding: 0.85rem 1.1rem;
-    border: 1px solid var(--ds-card-border);
-    border-radius: 12px;
-    color: var(--ds-muted);
-    font-size: 0.92rem;
-  }
-
-  /* The system */
-  section.system { padding: 1.5rem 0 2.5rem; }
-  section.system h2 { margin-bottom: 0.5rem; }
-  section.system > p { max-width: 760px; color: var(--ds-muted); }
-
-  .arc {
+  .masthead {
     display: flex;
-    align-items: stretch;
-    gap: 2rem;
-    margin: 2rem 0 1rem;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 2rem;
+    padding-block: 1rem;
+    font: 500 0.75rem/1.4 var(--mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
-  .arc-step {
-    position: relative;
-    flex: 1;
-    background: var(--ds-card-bg);
-    border: 1px solid var(--ds-card-border);
-    border-radius: var(--ds-radius-card);
-    padding: 1.25rem 1.5rem;
-    text-decoration: none;
-    color: var(--ds-ink);
-  }
-  .arc-step .kicker {
-    display: block;
-    color: var(--ds-blue-strong);
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    font-size: 0.85rem;
-    margin-bottom: 0.35rem;
-  }
-  .arc-step .app-name {
-    display: block;
-    font-weight: 600;
-    margin-bottom: 0.35rem;
-  }
-  .arc-step .question {
-    display: block;
-    color: var(--ds-muted);
-    font-size: 0.92rem;
-  }
-  .arc-step:not(:last-child)::after {
-    content: "→";
-    position: absolute;
-    right: -1.6rem;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--ds-muted);
-    font-size: 1.4rem;
-  }
-  @media (max-width: 720px) {
-    .arc { flex-direction: column; gap: 1.75rem; }
-    .arc-step:not(:last-child)::after {
-      content: "↓";
-      right: auto;
-      left: 50%;
-      top: auto;
-      bottom: -1.35rem;
-      transform: translateX(-50%);
-    }
-  }
+  .masthead nav { display: flex; gap: 1.5rem; }
+  .masthead nav a { padding-block: 0.8rem; }
+  .masthead > span { padding-block: 0.8rem; }
 
-  /* App cards */
-  .cards {
+  /* Who, what, where to start */
+  .intro {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-    gap: 1.5rem;
-    margin: 1.5rem 0 2rem;
+    grid-template-columns: var(--aside);
+    gap: 1.5rem 3rem;
+    padding-block: 1.5rem 2.75rem;
   }
-  .card {
-    background: var(--ds-card-bg);
-    border: 1px solid var(--ds-card-border);
-    border-radius: var(--ds-radius-card);
-    padding: 1.5rem;
-    scroll-margin-top: 1.5rem;
-  }
-  .card h3 { margin: 0 0 0.5rem; font-size: 1.15rem; }
-  .card h3 a { color: var(--ds-ink); text-decoration: none; }
-  .card h3 a:hover { color: var(--ds-blue-strong); }
-  .card .decision-line { margin: 0 0 0.75rem; }
-  .card img {
-    width: 100%;
-    height: auto;
-    border-radius: 12px;
-    border: 1px solid var(--ds-card-border);
-    display: block;
-    margin: 0 0 0.85rem;
-  }
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin: 0 0 0.9rem;
-  }
-  .tag {
-    background: var(--ds-blue-soft);
-    color: var(--ds-blue-strong);
-    padding: 0.25rem 0.75rem;
-    border-radius: var(--ds-radius-pill);
-    font-size: 0.78rem;
+  .intro h1 { font-size: 2.1rem; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
+  .intro .title { margin-top: 0.4rem; font-size: 1.15rem; }
+  .intro .roles-open { margin-top: 0.9rem; font-size: 0.95rem; color: var(--mute); max-width: 34ch; }
+  .statement { font-size: clamp(1.25rem, 1.9vw, 1.6rem); font-weight: 500; line-height: 1.3; max-width: 40ch; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 1.5rem; }
+  .button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--ink);
     font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+    transition: background-color 160ms ease-out, color 160ms ease-out;
   }
-  details {
-    border: 1px solid var(--ds-card-border);
-    border-radius: 12px;
-    padding: 0.75rem 1rem;
-    margin: 0 0 1rem;
+  .button:hover, .button.primary { background: var(--ink); color: var(--paper); }
+  .button.primary:hover { background: transparent; color: var(--ink); }
+  .button:active { background: var(--mute); color: var(--paper); }
+  .button:focus-visible { outline-color: var(--ink); }
+
+  /* The three words are the headline and the way in */
+  .index { list-style: none; padding: 0; border-top: 1px solid var(--ink); }
+  .index li { border-bottom: 1px solid var(--rule); }
+  .index a {
+    display: grid;
+    grid-template-columns: var(--aside);
+    gap: 0.5rem 3rem;
+    align-items: center;
+    padding-block: 1rem 1.25rem;
+    text-decoration: none;
   }
-  details summary {
-    font-weight: 700;
-    cursor: pointer;
+  .index .word {
+    font-size: clamp(3.75rem, 9.2vw, 7.5rem);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    transition: font-weight 220ms cubic-bezier(0.16, 1, 0.3, 1);
   }
-  details p { margin: 0.75rem 0 0; }
-  .links {
+  .index a:is(:hover, :focus-visible) .word { font-weight: 600; }
+  .index .question { display: block; font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
+  .index .answer { display: block; margin-top: 0.3rem; max-width: 60ch; text-wrap: balance; }
+  @keyframes wipe { from { background-size: 0 100%; } }
+  .index .mark {
+    background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 0 / 100% 100%;
+    animation: wipe 700ms 350ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .note { margin-top: 1rem; font-size: 0.95rem; color: var(--mute); }
+
+  /* One section per tool */
+  .tool {
+    display: grid;
+    grid-template-columns: var(--aside);
+    gap: 2rem 3rem;
+    margin-top: clamp(4.5rem, 9vw, 7.5rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--ink);
+    scroll-margin-top: 0.5rem;
+  }
+  h2 { font-size: 2.1rem; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
+  .tool .about > p { margin-top: 1rem; max-width: 44ch; }
+  .tool .methods { font-size: 0.95rem; color: var(--mute); }
+  .wake { font-size: 0.95rem; color: var(--mute); }
+  .result h3 { font-size: clamp(2.25rem, 4.6vw, 3.75rem); font-weight: 300; line-height: 1; letter-spacing: -0.03em; }
+  .result > p { margin-top: 1rem; }
+  .source { font-size: 0.95rem; color: var(--mute); }
+
+  table { width: 100%; margin-top: 1.75rem; border-collapse: collapse; text-align: left; }
+  thead th {
+    padding: 0 1rem 0.5rem 0;
+    border-bottom: 1px solid var(--ink);
+    color: var(--mute);
+    font: 500 0.75rem/1.4 var(--mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  tbody :is(th, td) { padding: 0.9rem 1rem 0.9rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; font-weight: 400; line-height: 1.4; }
+  tbody th { font-weight: 600; }
+
+  /* Bars drawn to one scale */
+  .scale { margin-top: 1.75rem; border-top: 1px solid var(--ink); }
+  .scale div { padding: 0.9rem 0 1.1rem; border-bottom: 1px solid var(--rule); }
+  .scale dt { display: flex; justify-content: space-between; gap: 1rem; }
+  .scale .num { font-size: 1.15rem; font-weight: 500; }
+  .bar { height: 1.25rem; margin-top: 0.6rem; width: var(--w); border: 1px solid var(--ink); }
+  .bar.solid { background: var(--ink); }
+
+  /* Range chart: 0% is -EUR 1.5m, 100% is EUR 1.5m */
+  .ranges { position: relative; margin-top: 2.25rem; border-top: 1px solid var(--ink); }
+  .range { padding: 0.8rem 0 1rem; border-bottom: 1px solid var(--rule); }
+  .range .row { display: flex; justify-content: space-between; gap: 1rem; }
+  .range.pick .name { font-weight: 700; }
+  .track { position: relative; height: 1.25rem; margin-top: 0.5rem; }
+  .track > * { position: absolute; top: 0; bottom: 0; }
+  .span { left: var(--a); width: calc(var(--b) - var(--a)); border: 1px solid var(--ink); }
+  .ev { left: var(--e); width: 2px; margin-left: -1px; background: var(--ink); }
+  .pick .span { background: var(--ink); }
+  .pick .ev { background: var(--paper); }
+  .floor { left: 40%; top: -0.4rem; bottom: -0.4rem; border-left: 1px dashed var(--ink); }
+  .gap { left: 37.97%; width: 2.03%; min-width: 6px; background: var(--mark); }
+  .gap-label { margin-top: 0.7rem; padding-left: 37.97%; line-height: 1.35; font-weight: 600; }
+  .gap-label span { background: var(--mark); padding: 0 0.3em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .axis { position: relative; height: 1.5rem; margin-top: 0.5rem; font-size: 0.8rem; color: var(--mute); }
+  .axis span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+  .axis span:first-child { transform: none; }
+  .axis span:last-child { transform: translateX(-100%); }
+
+  details { margin-top: 1.75rem; border-block: 1px solid var(--rule); }
+  summary {
     display: flex;
-    flex-wrap: wrap;
-    gap: 1.25rem;
+    justify-content: space-between;
     align-items: baseline;
-    font-size: 0.95rem;
-  }
-  .links .note {
-    color: var(--ds-muted);
-    font-size: 0.8rem;
-    margin-left: 0.35rem;
-  }
-
-  .data-note {
-    max-width: 760px;
-    margin: 1rem 0 2.5rem;
-    color: var(--ds-muted);
-    font-size: 0.92rem;
-  }
-
-  /* Read one thing */
-  section.read-one { padding: 1rem 0 2.5rem; }
-  section.read-one .box {
-    background: var(--ds-card-bg);
-    border: 1px solid var(--ds-card-border);
-    border-radius: var(--ds-radius-card);
-    padding: 1.5rem 1.75rem;
-  }
-  section.read-one h2 { margin-top: 0; }
-
-  /* Routes by role */
-  section.roles { padding: 1rem 0 2.5rem; }
-  .role-cols {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
     gap: 1.5rem;
-    margin-top: 1.25rem;
+    padding: 0.9rem 0;
+    font-weight: 600;
+    line-height: 1.35;
+    cursor: pointer;
+    list-style: none;
   }
-  .role-cols h3 { margin: 0 0 0.5rem; font-size: 1rem; }
-  .role-cols p { margin: 0; color: var(--ds-muted); font-size: 0.95rem; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "Read"; font-weight: 400; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  details[open] summary::after { content: "Close"; }
+  details p { margin-bottom: 1rem; }
+  summary + p { margin-top: 0.5rem; }
+  details em { font-style: normal; color: var(--mute); }
 
-  /* Reuse note */
-  section.reuse { padding: 1rem 0 2.5rem; }
-  section.reuse p { max-width: 760px; }
+  .plain { display: grid; grid-template-columns: var(--aside); gap: 1.25rem 3rem; margin-top: clamp(4.5rem, 9vw, 7.5rem); padding-top: 1.5rem; border-top: 1px solid var(--ink); }
+  .routes div { padding: 0.9rem 0; border-bottom: 1px solid var(--rule); }
+  .routes div:first-child { padding-top: 0.25rem; }
+  .routes dt { font-weight: 700; }
 
-  footer {
-    border-top: 1px solid var(--ds-card-border);
-    margin-top: 1rem;
-    padding: 2rem 0 3rem;
-    color: var(--ds-muted);
-    font-size: 0.9rem;
+  footer { margin-top: clamp(4.5rem, 9vw, 7.5rem); padding-block: 1.5rem 3rem; font-size: 0.95rem; color: var(--mute); }
+  footer nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+  footer a { color: var(--ink); padding-block: 0.6rem; }
+  footer p { margin-top: 0.5rem; }
+
+  @media (max-width: 800px) {
+    :root { --aside: minmax(0, 1fr); }
+    .intro { padding-block: 0.75rem 2rem; }
+    .index a { row-gap: 0.9rem; padding-block: 1rem 1.25rem; }
+    .index .word { font-size: clamp(3.5rem, 19vw, 6.5rem); }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    table { border-top: 1px solid var(--ink); }
+    tbody :is(th, td) { display: block; padding: 0; border: 0; }
+    tbody tr { display: block; padding: 0.9rem 0; border-bottom: 1px solid var(--rule); }
+    tbody td { margin-top: 0.3rem; }
   }
-  footer .footnote { margin-top: 0.75rem; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
 </style>
 </head>
 <body>
+<header class="masthead">
+  <span>Product Decision Lab</span>
+  <nav aria-label="Contact">
+    <a href="mailto:tomasz.solis@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/tomaszsolis">LinkedIn</a>
+    <a href="https://github.com/tomasz-solis">GitHub</a>
+  </nav>
+</header>
 <main>
-  <section class="hero">
-    <h1>Tomasz Solis</h1>
-    <p class="title">Product Decision Scientist</p>
-    <p class="primary">I build tools product teams use to decide when the evidence is incomplete: checking the metrics, planning and reading experiments, and making the call when a clean test isn't possible.</p>
-    <p class="thesis">Most product decisions are made on incomplete evidence. The uncertainty won't go away, so the job is to make the tradeoffs clear enough to decide anyway. In the main case below, no option clears every guardrail, so the recommendation is an expected-value fallback with no clear winner.</p>
-    <a class="cta" href="https://beforeyouship.streamlit.app/">Start here: Product Decision Under Uncertainty</a>
-    <span class="wake-note">live app · wakes in about 10 seconds</span>
-    <div class="links">
-      <a href="mailto:tomasz.solis@gmail.com">tomasz.solis@gmail.com</a>
-      <a href="https://www.linkedin.com/in/tomaszsolis">LinkedIn</a>
+  <section class="intro">
+    <div>
+      <h1>Tomasz Solis</h1>
+      <p class="title">Product Decision Scientist</p>
+      <p class="roles-open">Open to Senior/Staff Product Data Scientist and Decision Science roles.</p>
     </div>
-    <span class="wake-note">Open to Senior/Staff Product Data Scientist and Decision Science roles.</span>
-    <blockquote class="recruiter-line">Product Decision Scientist. I build the tools product teams use to decide with incomplete evidence: metric readiness, experiment design and decision analysis. I build decision systems, not one-off analyses.</blockquote>
-  </section>
-
-  <section class="system">
-    <h2>The system</h2>
-    <p>The three headline projects follow one product decision from start to finish. Measure, test, decide.</p>
-    <div class="arc">
-      <a class="arc-step" href="#measure">
-        <span class="kicker">MEASURE</span>
-        <span class="app-name">Measurement Maturity Framework</span>
-        <span class="question">Can we trust our metrics enough to decide?</span>
-      </a>
-      <a class="arc-step" href="#test">
-        <span class="kicker">TEST</span>
-        <span class="app-name">Experiment Architect</span>
-        <span class="question">How do we get evidence when experiments are imperfect?</span>
-      </a>
-      <a class="arc-step" href="#decide">
-        <span class="kicker">DECIDE</span>
-        <span class="app-name">Product Decision Under Uncertainty</span>
-        <span class="question">How do we decide when the evidence is still incomplete?</span>
-      </a>
+    <div>
+      <p class="statement">I build tools product teams use to decide when the evidence is incomplete: checking the metrics, planning and reading experiments, and making the call when a clean test isn't possible.</p>
+      <div class="actions">
+        <a class="button primary" href="https://beforeyouship.streamlit.app/">Start here: Product Decision Under Uncertainty</a>
+        <span class="wake">Live app, may take a moment to wake</span>
+      </div>
     </div>
   </section>
 
-  <section class="apps">
-    <div class="cards">
-      <article class="card" id="measure">
-        <h3><a href="https://github.com/tomasz-solis/measurement-maturity-framework">Measurement Maturity Framework</a></h3>
-        <p class="decision-line">Checks whether a product area's metrics are ready to drive decisions. It reports how many key decisions are backed by trusted, owned, instrumented metrics.</p>
-        <img src="assets/metricready.png" loading="lazy" alt="Measurement Maturity Framework app screenshot">
-        <div class="tags">
-          <span class="tag">measurement graph</span>
-          <span class="tag">decision-readiness audit</span>
-          <span class="tag">ownership &amp; instrumentation</span>
-          <span class="tag">readiness band</span>
-        </div>
+  <ol class="index">
+    <li><a href="#measure">
+      <span class="word">Measure</span>
+      <span><span class="question">Can we trust our metrics enough to decide?</span>
+      <span class="answer">In the search example, 0&nbsp;of&nbsp;2 decisions are ready.</span></span>
+    </a></li>
+    <li><a href="#test">
+      <span class="word">Test</span>
+      <span><span class="question">How do we get evidence when experiments are imperfect?</span>
+      <span class="answer">In the checkout example, the test needs 71 weeks and the team has 3.</span></span>
+    </a></li>
+    <li><a href="#decide">
+      <span class="word">Decide</span>
+      <span><span class="question">How do we decide when the evidence is still incomplete?</span>
+      <span class="answer">In the platform example, the recommended option misses the team's loss limit by <span class="mark num">€61k</span>.</span></span>
+    </a></li>
+  </ol>
+  <p class="note data-note">Three separate tools, each with its own example. These demos use synthetic and public data only. The methods come from my own work on product decisions.</p>
+
+  <section class="tool" id="measure" aria-labelledby="measure-name">
+    <div class="about">
+      <h2 id="measure-name">Measurement Maturity Framework</h2>
+      <p>Checks whether a product area's metrics are ready to drive decisions. It reports how many key decisions are backed by trusted, owned, instrumented metrics.</p>
+      <p class="methods">Measurement graph, decision-readiness audit, ownership and instrumentation, readiness band.</p>
+      <div class="actions">
+        <a class="button" href="https://metricready.streamlit.app/">Open the live app</a>
+        <a href="https://github.com/tomasz-solis/measurement-maturity-framework/tree/main/case_studies">Where it fails: three cases</a>
+        <a href="https://github.com/tomasz-solis/measurement-maturity-framework">Code</a>
+      </div>
+      <p class="wake">The app may take a moment to wake.</p>
+    </div>
+    <div class="result">
+      <h3>0 of 2 decisions ready</h3>
+      <p>The metrics that exist are complete and owned. The decisions that use them still have gaps.</p>
+      <table>
+        <thead><tr><th scope="col">Decision</th><th scope="col">Status</th><th scope="col">What is missing</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Should we ship the new ranking model?</th><td>Not ready</td><td>One of the metrics it needs was never defined. No guardrail, no review rhythm.</td></tr>
+          <tr><th scope="row">Where should we invest to improve relevance next?</th><td>Usable with caution</td><td>No review rhythm.</td></tr>
+        </tbody>
+      </table>
+      <p class="source">From the bundled sample <a href="https://github.com/tomasz-solis/measurement-maturity-framework/blob/main/examples/search_decision_gap.yaml">search_decision_gap.yaml</a>.</p>
         <details>
           <summary>Catching that a metric isn't ready before it drives a decision.</summary>
           <p><em>Illustrative scenario.</em></p>
@@ -339,22 +317,29 @@
           <p>The team can then fix the cheap structural gaps first (owners, SQL in a reviewable place, basic tests), before they surface live in a planning meeting.</p>
           <p>The best time to run it is the start of the planning cycle, before the metrics are tied to targets.</p>
         </details>
-        <div class="links">
-          <a href="https://metricready.streamlit.app/">Live app<span class="note">wakes in ~10s</span></a>
-          <a href="https://github.com/tomasz-solis/measurement-maturity-framework/tree/main/case_studies">Written case</a>
-        </div>
-      </article>
+    </div>
+  </section>
 
-      <article class="card" id="test">
-        <h3><a href="https://github.com/tomasz-solis/experiment-architect">Experiment Architect</a></h3>
-        <p class="decision-line">Plans and reads product experiments: is a test feasible, which causal fallback to use when it isn't, and is the evidence strong enough to ship.</p>
-        <img src="assets/testarchitect.png" loading="lazy" alt="Experiment Architect app screenshot">
-        <div class="tags">
-          <span class="tag">A/B sizing &amp; reverse MDE</span>
-          <span class="tag">DiD + RDD diagnostics</span>
-          <span class="tag">Bayesian expected loss</span>
-          <span class="tag">ship/hold rules</span>
-        </div>
+  <section class="tool" id="test" aria-labelledby="test-name">
+    <div class="about">
+      <h2 id="test-name">Experiment Architect</h2>
+      <p>Plans and reads product experiments: is a test feasible, which causal fallback to use when it isn't, and is the evidence strong enough to ship.</p>
+      <p class="methods">A/B sizing and reverse MDE, difference-in-differences and regression discontinuity diagnostics, Bayesian expected loss, ship/hold rules.</p>
+      <div class="actions">
+        <a class="button" href="https://testarchitect.streamlit.app/">Open the live app</a>
+        <a href="https://github.com/tomasz-solis/experiment-architect/blob/main/NARRATIVE.md">Written case</a>
+        <a href="https://github.com/tomasz-solis/experiment-architect">Code</a>
+      </div>
+      <p class="wake">The app may take a moment to wake.</p>
+    </div>
+    <div class="result">
+      <h3>71 weeks needed, 3 available</h3>
+      <p>The team expects a lift of about 3%. In three weeks the test can only detect about 14.5%, so it can't answer the question.</p>
+      <dl class="scale">
+        <div><dt><span>Users per group in three weeks</span><span class="num">18,000</span></dt><dd class="bar solid" style="--w:4.25%" aria-hidden="true"></dd></div>
+        <div><dt><span>Users per group needed to detect a 3% lift</span><span class="num">424,000</span></dt><dd class="bar" style="--w:100%" aria-hidden="true"></dd></div>
+      </dl>
+      <p class="source">Conversion 4%, 80% power, two-sided 5% test. Every step is in the <a href="https://github.com/tomasz-solis/experiment-architect/blob/main/NARRATIVE.md">written case</a>.</p>
         <details>
           <summary>Knowing when an experiment is feasible, and when to ship on something other than a p-value.</summary>
           <p><em>Illustrative scenario.</em></p>
@@ -364,82 +349,79 @@
           <p>The decision no longer waits for a test that can't finish in time. It rests on a loss limit the team agreed in advance, and the write-up says what is still unknown.</p>
           <p>The loss limit belongs in planning, not the readout. Agreeing on the acceptable cost of being wrong is much easier before anyone has a result they like.</p>
         </details>
-        <div class="links">
-          <a href="https://testarchitect.streamlit.app/">Live app<span class="note">wakes in ~10s</span></a>
-          <a href="https://github.com/tomasz-solis/experiment-architect/blob/main/NARRATIVE.md">Written case</a>
-        </div>
-      </article>
+    </div>
+  </section>
 
-      <article class="card" id="decide">
-        <h3><a href="https://github.com/tomasz-solis/product-decision-under-uncertainty">Product Decision Under Uncertainty</a></h3>
-        <p class="decision-line">Decision analysis for one irreversible platform investment. It gives a recommendation leadership can review, and how wrong the assumptions would have to be before it changes.</p>
-        <img src="assets/beforeyouship.png" loading="lazy" alt="Product Decision Under Uncertainty app screenshot">
-        <div class="tags">
-          <span class="tag">Monte Carlo simulation</span>
-          <span class="tag">guardrail policy</span>
-          <span class="tag">policy frontier</span>
-          <span class="tag">assumption provenance</span>
-        </div>
+  <section class="tool" id="decide" aria-labelledby="decide-name">
+    <div class="about">
+      <h2 id="decide-name">Product Decision Under Uncertainty</h2>
+      <p><strong>If you read one thing, read this one.</strong> Decision analysis for one irreversible platform investment. It gives a recommendation leadership can review, and shows which limits and which assumptions would change it.</p>
+      <p class="methods">Monte Carlo simulation, guardrail policy, policy frontier, assumption provenance.</p>
+      <div class="actions">
+        <a class="button" href="https://beforeyouship.streamlit.app/">Open the live app</a>
+        <a href="https://github.com/tomasz-solis/product-decision-under-uncertainty/blob/main/NARRATIVE.md">Written case</a>
+        <a href="https://github.com/tomasz-solis/product-decision-under-uncertainty">Code</a>
+      </div>
+      <p class="wake">The app may take a moment to wake.</p>
+    </div>
+    <div class="result">
+      <h3>Stabilize Core</h3>
+      <p>It has the highest expected value, but no option clears both guardrails, so the recommendation says it is a fallback. If 33% of users took up the extension, not 30%, the pick becomes Feature Extension.</p>
+      <div class="ranges">
+          <div class="range pick">
+            <div class="row"><span class="name">Stabilize Core</span><span class="num">€373k</span></div>
+            <div class="track" aria-hidden="true"><span class="span" style="--a:37.97%;--b:92.28%"></span><span class="ev" style="--e:62.44%"></span><span class="gap"></span><span class="floor"></span></div>
+            <p class="gap-label"><span>€61k below the floor</span></p>
+          </div>
+          <div class="range">
+            <div class="row"><span class="name">Feature Extension</span><span class="num">€197k</span></div>
+            <div class="track" aria-hidden="true"><span class="span" style="--a:35.97%;--b:81.47%"></span><span class="ev" style="--e:56.57%"></span><span class="floor"></span></div>
+          </div>
+          <div class="range">
+            <div class="row"><span class="name">Do Nothing</span><span class="num">-€105k</span></div>
+            <div class="track" aria-hidden="true"><span class="span" style="--a:45.15%;--b:47.68%"></span><span class="ev" style="--e:46.51%"></span><span class="floor"></span></div>
+          </div>
+          <div class="range">
+            <div class="row"><span class="name">New Capability</span><span class="num">-€992k</span></div>
+            <div class="track" aria-hidden="true"><span class="span" style="--a:3.05%;--b:32.00%"></span><span class="ev" style="--e:16.95%"></span><span class="floor"></span></div>
+          </div>
+        <div class="axis num" aria-hidden="true"><span style="left:0">-€1.5m</span><span style="left:40%">floor -€300k</span><span style="left:100%">€1.5m</span></div>
+      </div>
+      <p class="source">Expected value of each option, with its range from bad case to good case (5th to 95th percentile). The dashed line is the team's loss limit. Two-year value against today, from the <a href="https://github.com/tomasz-solis/product-decision-under-uncertainty/blob/main/CASE_STUDY.md">published run</a>.</p>
         <details>
           <summary>Choosing between irreversible options with no clean experiment.</summary>
           <p><em>Illustrative scenario.</em></p>
           <p>A team has to pick one of several hard-to-reverse options before a fixed deadline. There is no way to run an experiment first, and the choice can't be cheaply undone.</p>
           <p>The usual business case gives one payoff number per option, three if the author is careful. That treats everyone as indifferent to risk, and it hides how different the downsides are. The debate circles the point estimates, the least trustworthy numbers in the room.</p>
-          <p>The app sets it up as a decision under uncertainty: written, reviewable assumptions and a Monte Carlo model of all of them together, in place of a spreadsheet of midpoints. A guardrail policy sets the limits, and the page shows how far those limits would have to move to change the call. In the published run no option clears every guardrail, so the recommendation is an explicit expected-value fallback.</p>
+          <p>The app sets it up as a decision under uncertainty: written, reviewable assumptions and a Monte Carlo model of all of them together, in place of a spreadsheet of midpoints. A guardrail policy sets the limits, and the page shows which limits and which assumptions would change the call. In the published run no option clears every guardrail, so the recommendation is an explicit expected-value fallback.</p>
           <p>The discussion can then move from whose estimate is right to which assumptions the decision depends on and which guardrails make a choice safe enough. The recommendation comes with its own list of what would change it.</p>
           <p>Stakeholders should set the guardrail thresholds before they see any result. Then a fallback reads as a finding, not a surprise.</p>
         </details>
-        <div class="links">
-          <a href="https://beforeyouship.streamlit.app/">Live app<span class="note">wakes in ~10s</span></a>
-          <a href="https://github.com/tomasz-solis/product-decision-under-uncertainty/blob/main/NARRATIVE.md">Written case</a>
-        </div>
-      </article>
-    </div>
-    <p class="data-note">These demos use synthetic and public data only. The methods come from my own work on product decisions.</p>
-  </section>
-
-  <section class="read-one">
-    <div class="box">
-      <h2>If you read one thing, read Product Decision Under Uncertainty</h2>
-      <p>In the current published run, no option clears the guardrails, so the policy falls back to expected value and shows which guardrails each option fails. That honest fallback is the interesting result.</p>
-      <div class="links">
-        <a href="https://beforeyouship.streamlit.app/">Live app<span class="note">wakes in ~10s</span></a>
-        <a href="https://github.com/tomasz-solis/product-decision-under-uncertainty/blob/main/NARRATIVE.md">NARRATIVE.md</a>
-      </div>
     </div>
   </section>
 
-  <section class="roles">
+  <section class="plain">
     <h2>Routes by role</h2>
-    <div class="role-cols">
-      <div>
-        <h3>Product Data Scientist / Decision Scientist</h3>
-        <p><a href="#test">Experiment Architect</a>, then <a href="#decide">Product Decision Under Uncertainty</a>, then <a href="https://github.com/tomasz-solis/public-signals-mislead">Public Signals Mislead</a>.</p>
-      </div>
-      <div>
-        <h3>Staff / Principal Product Analyst</h3>
-        <p><a href="#decide">Product Decision Under Uncertainty</a>, then <a href="#measure">Measurement Maturity Framework</a>, then <a href="https://github.com/tomasz-solis/public-signals-mislead">Public Signals Mislead</a>.</p>
-      </div>
-      <div>
-        <h3>Applied ML / Decision Systems</h3>
-        <p><a href="https://github.com/tomasz-solis/trackside-labs">Trackside Labs</a>, then <a href="#decide">Product Decision Under Uncertainty</a>, then <a href="https://github.com/tomasz-solis/dial-in">Dial In</a>.</p>
-      </div>
-    </div>
+    <dl class="routes">
+      <div><dt>Product Data Scientist / Decision Scientist</dt><dd><a href="#test">Experiment Architect</a>, then <a href="#decide">Product Decision Under Uncertainty</a>, then <a href="https://github.com/tomasz-solis/public-signals-mislead">Public Signals Mislead</a>.</dd></div>
+      <div><dt>Staff / Principal Product Analyst</dt><dd><a href="#decide">Product Decision Under Uncertainty</a>, then <a href="#measure">Measurement Maturity Framework</a>, then <a href="https://github.com/tomasz-solis/public-signals-mislead">Public Signals Mislead</a>.</dd></div>
+      <div><dt>Applied ML / Decision Systems</dt><dd><a href="https://github.com/tomasz-solis/trackside-labs">Trackside Labs</a>, then <a href="#decide">Product Decision Under Uncertainty</a>, then <a href="https://github.com/tomasz-solis/dial-in">Dial In</a>.</dd></div>
+    </dl>
   </section>
 
-  <section class="reuse">
+  <section class="plain">
     <h2>Use them on your own case</h2>
-    <p>Before You Ship runs your own costs, volumes and guardrail thresholds from a config template. Test Architect plans and reads your experiments. MetricReady (the Measurement Maturity Framework app) checks whether your metrics are ready to drive decisions.</p>
+    <p>Before You Ship (Product Decision Under Uncertainty) runs your own costs, volumes and guardrail thresholds from a config template. Test Architect (Experiment Architect) plans and reads your experiments. MetricReady (Measurement Maturity Framework) checks whether your metrics are ready to drive decisions.</p>
   </section>
-
-  <footer>
-    <div>
-      <a href="https://github.com/tomasz-solis">GitHub</a> ·
-      <a href="https://www.linkedin.com/in/tomaszsolis">LinkedIn</a> ·
-      <a href="https://github.com/tomasz-solis/product-decision-lab">Full index of the work</a>
-    </div>
-    <p class="footnote">Also in the index: product-referee, an agent-run pipeline for experiment decisions. It overlaps Experiment Architect's ship/hold logic, so it stays out of the headline three.</p>
-  </footer>
 </main>
+<footer>
+  <nav aria-label="More">
+    <a href="mailto:tomasz.solis@gmail.com">tomasz.solis@gmail.com</a>
+    <a href="https://www.linkedin.com/in/tomaszsolis">LinkedIn</a>
+    <a href="https://github.com/tomasz-solis">GitHub</a>
+    <a href="https://github.com/tomasz-solis/product-decision-lab">Full index of the work</a>
+  </nav>
+  <p>Also in the index: product-referee, an agent-run pipeline for experiment decisions. It overlaps Experiment Architect's ship/hold logic, so it stays out of the headline three.</p>
+</footer>
 </body>
 </html>
