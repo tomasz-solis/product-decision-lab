@@ -46,7 +46,7 @@ For roles titled Data Scientist or Analyst:
 
 > I help product teams decide when the evidence is incomplete. I build decision systems: metric readiness checks, experiment design, and decision analysis for when a clean experiment isn't possible and a call still has to be made.
 >
-> My public work is a small lab of working tools. The production versions are under NDA, so what's public is the reusable engine, generalized so the method shows without the private data.
+> My public work is a small lab of working tools. They run on synthetic and public data, so anyone can check the method.
 > → [link to lab]
 
 ## 5. GitHub profile README, top block
@@ -58,17 +58,17 @@ Metric readiness · experimentation · decision analysis.
 
 **Start here: [Product Decision Lab](link)**, an index to the work by role.
 
-The headline projects are working tools, generalized from real work I can't publish. Below them, the same thinking at lower stakes (F1, café demand, wine).
+The headline projects are working tools on synthetic and public data. Below them, the same thinking at lower stakes (F1, café demand, wine).
 ```
 
 ## 6. CV line under the name
 
 > Senior Product Data Scientist → Product Decision Scientist · Product Decision Lab: `link`
 
-## NDA note
+## Data note
 
-Use it once on the lab page and on each headline app. It explains why the public work is a clean, generalized engine and not a live deployment:
+Use it once on the lab page:
 
-> This is the reusable engine. The production versions ran on real OKRs, telemetry and stakeholders I can't publish. Generalizing it well was harder than the original build.
+> These demos use synthetic and public data only. The methods come from my own work on product decisions.
 
-It tells the reader the work comes from real projects, without naming an employer.
+It says where the data comes from and nothing else.

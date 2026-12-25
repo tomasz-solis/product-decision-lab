@@ -29,7 +29,7 @@ The work already wins step 3. The page fixes steps 1, 2 and 4, which are framing
 - Three headline apps, read as one flow: Measurement Maturity (can we trust the metrics?), Experiment Architect (how do we get evidence?), Decision Under Uncertainty (how do we decide with incomplete evidence?). Measure, test, decide.
 - `product-referee` is a footnote. It overlaps Experiment Architect's ship/hold logic and would blur the flow.
 - The page stays thin and the apps stay deep. A wrapper that looks like the main work hurts a senior candidate.
-- The NDA note is plain and appears once, after the app cards. The page never names an employer.
+- The data note is plain and appears once, after the app cards. The page never names an employer.
 - Product Decision Under Uncertainty is the one thing to read first.
 - Host (decided 2026-07-04): GitHub Pages, deployed from the `main` branch root, at `tomasz-solis.github.io/product-decision-lab`. A custom domain can be added later.
 - Repos outside the main theme stay off the page (decided 2026-07-04). The footer links to the full README index.
@@ -108,7 +108,7 @@ Non-functional:
 | # | Risk | Mitigation |
 |---|---|---|
 | R1 | Looks like a link farm | The three-app flow is the hero, not the tiles |
-| R2 | Polish looks "built for the portfolio" | Real-world detail, the NDA note, the case briefs |
+| R2 | Polish looks "built for the portfolio" | Real-world detail, the data note, the case briefs |
 | R3 | Three live apps that can be asleep | Keep-awake workflow and static fallbacks |
 | R4 | Page heavier than the apps | Keep the page thin, depth one click down |
 | R5 | Nobody finds it | LinkedIn, GitHub README and CV link here; send it to warm contacts |

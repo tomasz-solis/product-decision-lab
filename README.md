@@ -66,7 +66,7 @@ By role:
 
 ## What's public
 
-These projects use synthetic and public data, and they are generalized on purpose. The production versions ran against real OKRs, telemetry and stakeholders covered by NDAs. What's public is the reusable engine, and generalizing it well was harder than the original builds. Where a project uses a public dataset, it says what the data stands in for.
+These projects use synthetic and public data only. The methods come from my own work on product decisions. Where a project uses a public dataset, it says what the data stands in for.
 
 ## Repository map
 

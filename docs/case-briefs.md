@@ -1,10 +1,10 @@
 # Anonymized case briefs
 
-The method docs show the tools. These briefs show them used in a real organization. Each headline app gets one brief of 250 to 400 words, decision first and safe to publish under NDA.
+The method docs show the tools. These briefs show the kind of decision each tool is for. Each headline app gets one brief of 250 to 400 words, decision first and safe to publish.
 
 The three below are drafts. Replace the edit points with real, anonymized details. They are safe as they stand, but real detail makes them much stronger.
 
-## NDA checklist
+## Publishing checklist
 
 - No company name, product name or recognizable feature.
 - No sector detail that identifies the place. Say "a platform team", not "a payments team at a Series-C fintech".
