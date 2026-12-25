@@ -14,7 +14,9 @@ APPS = (
 )
 
 WAKE_BUTTON_TEXT = "get this app back up"
-STREAMLIT_APP_SELECTOR = '[data-testid="stApp"]'
+# Community Cloud serves the app inside this frame. The outer page never holds it.
+APP_FRAME = 'iframe[src*="/~/+/"]'
+APP_HEADLINE = '[data-testid="stMain"] h1'
 
 
 def visit(page, url: str) -> None:
@@ -24,13 +26,11 @@ def visit(page, url: str) -> None:
     if wake.count() > 0:
         print(f"{url}: asleep - clicking the wake button")
         wake.first.click()
-        page.wait_for_timeout(90_000)  # give the container time to boot
+    # Wait for the app's own headline: a still-asleep or broken app has none, so
+    # it fails the job. A cold start can take a couple of minutes.
+    headline = page.frame_locator(APP_FRAME).locator(APP_HEADLINE).first
+    headline.wait_for(timeout=180_000)
     page.wait_for_timeout(20_000)  # hold the session so the visit registers
-    # Confirm the app actually came up rather than trusting the sleep above:
-    # a still-asleep or broken-render app must fail the job, not report OK.
-    if wake.count() > 0:
-        raise RuntimeError(f"{url}: still showing the wake button after waiting")
-    page.wait_for_selector(STREAMLIT_APP_SELECTOR, timeout=15_000)
     print(f"{url}: OK")
 
 
