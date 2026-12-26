@@ -90,6 +90,7 @@
   }
   .intro h1 { font-size: 2.1rem; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
   .intro .title { margin-top: 0.4rem; font-size: 1.15rem; }
+  .intro .background { margin-top: 0.9rem; max-width: 34ch; }
   .intro .roles-open { margin-top: 0.9rem; font-size: 0.95rem; color: var(--mute); max-width: 34ch; }
   .statement { font-size: clamp(1.25rem, 1.9vw, 1.6rem); font-weight: 500; line-height: 1.3; max-width: 40ch; }
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 1.5rem; }
@@ -149,6 +150,7 @@
   }
   h2 { font-size: 2.1rem; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
   .tool .about > p { margin-top: 1rem; max-width: 44ch; }
+  .tool .about > .app-name { margin-top: 0.5rem; color: var(--mute); }
   .tool .methods { font-size: 0.95rem; color: var(--mute); }
   .wake { font-size: 0.95rem; color: var(--mute); }
   .result h3 { font-size: clamp(2.25rem, 4.6vw, 3.75rem); font-weight: 300; line-height: 1; letter-spacing: -0.03em; }
@@ -222,7 +224,6 @@
   footer { margin-top: clamp(4.5rem, 9vw, 7.5rem); padding-block: 1.5rem 3rem; font-size: 0.95rem; color: var(--mute); }
   footer nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
   footer a { color: var(--ink); padding-block: 0.6rem; }
-  footer p { margin-top: 0.5rem; }
 
   @media (max-width: 800px) {
     :root { --aside: minmax(0, 1fr); }
@@ -255,12 +256,14 @@
     <div>
       <h1>Tomasz Solis</h1>
       <p class="title">Product Decision Scientist</p>
+      <p class="background">Senior product data scientist. I work on experimentation, causal inference and decision analysis.</p>
       <p class="roles-open">Open to Senior/Staff Product Data Scientist and Decision Science roles.</p>
     </div>
     <div>
-      <p class="statement">I build tools product teams use to decide when the evidence is incomplete: checking the metrics, planning and reading experiments, and making the call when a clean test isn't possible.</p>
+      <p class="statement">I build decision tools for product teams working with incomplete evidence. They check the metrics, plan and read experiments, and compare options when a clean test isn't possible.</p>
       <div class="actions">
         <a class="button primary" href="https://beforeyouship.streamlit.app/">Start here: Product Decision Under Uncertainty</a>
+        <a class="button" href="mailto:tomasz.solis@gmail.com">Email me</a>
         <span class="wake">Live app, may take a moment to wake</span>
       </div>
     </div>
@@ -288,6 +291,7 @@
   <section class="tool" id="measure" aria-labelledby="measure-name">
     <div class="about">
       <h2 id="measure-name">Measurement Maturity Framework</h2>
+      <p class="app-name">Live as MetricReady</p>
       <p>Checks whether a product area's metrics are ready to drive decisions. It reports how many key decisions are backed by trusted, owned, instrumented metrics.</p>
       <p class="methods">Measurement graph, decision-readiness audit, ownership and instrumentation, readiness band.</p>
       <div class="actions">
@@ -323,6 +327,7 @@
   <section class="tool" id="test" aria-labelledby="test-name">
     <div class="about">
       <h2 id="test-name">Experiment Architect</h2>
+      <p class="app-name">Live as Test Architect</p>
       <p>Plans and reads product experiments: is a test feasible, which causal fallback to use when it isn't, and is the evidence strong enough to ship.</p>
       <p class="methods">A/B sizing and reverse MDE, difference-in-differences and regression discontinuity diagnostics, Bayesian expected loss, ship/hold rules.</p>
       <div class="actions">
@@ -334,7 +339,7 @@
     </div>
     <div class="result">
       <h3>71 weeks needed, 3 available</h3>
-      <p>The team expects a lift of about 3%. In three weeks the test can only detect about 14.5%, so it can't answer the question.</p>
+      <p>The team expects a lift of about 3%. In three weeks the test can only reliably detect a lift of about 15% or more, so it can't answer the question.</p>
       <dl class="scale">
         <div><dt><span>Users per group in three weeks</span><span class="num">18,000</span></dt><dd class="bar solid" style="--w:4.25%" aria-hidden="true"></dd></div>
         <div><dt><span>Users per group needed to detect a 3% lift</span><span class="num">424,000</span></dt><dd class="bar" style="--w:100%" aria-hidden="true"></dd></div>
@@ -355,6 +360,7 @@
   <section class="tool" id="decide" aria-labelledby="decide-name">
     <div class="about">
       <h2 id="decide-name">Product Decision Under Uncertainty</h2>
+      <p class="app-name">Live as Before You Ship</p>
       <p><strong>If you read one thing, read this one.</strong> Decision analysis for one irreversible platform investment. It gives a recommendation leadership can review, and shows which limits and which assumptions would change it.</p>
       <p class="methods">Monte Carlo simulation, guardrail policy, policy frontier, assumption provenance.</p>
       <div class="actions">
@@ -366,7 +372,7 @@
     </div>
     <div class="result">
       <h3>Stabilize Core</h3>
-      <p>It has the highest expected value, but no option clears both guardrails, so the recommendation says it is a fallback. If 33% of users took up the extension, not 30%, the pick becomes Feature Extension.</p>
+      <p>It has the highest expected value, but no option clears both guardrails, so the recommendation says it is a fallback. If uptake were 33% and every other input kept its range, the pick would become Feature Extension. Stabilize Core would still have the higher expected value. Feature Extension would win as the only option that clears both guardrails.</p>
       <div class="ranges">
           <div class="range pick">
             <div class="row"><span class="name">Stabilize Core</span><span class="num">€373k</span></div>
@@ -421,7 +427,6 @@
     <a href="https://github.com/tomasz-solis">GitHub</a>
     <a href="https://github.com/tomasz-solis/product-decision-lab">Full index of the work</a>
   </nav>
-  <p>Also in the index: product-referee, an agent-run pipeline for experiment decisions. It overlaps Experiment Architect's ship/hold logic, so it stays out of the headline three.</p>
 </footer>
 </body>
 </html>
