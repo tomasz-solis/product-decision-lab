@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One decision, all the way round. Tomasz Solis</title>
+<meta name="description" content="A theoretical product decision taken all the way round: what to pick, what to measure, whether a pilot pays, and what the choice changes next time.">
+<link rel="canonical" href="https://tomasz-solis.github.io/product-decision-lab/one-decision.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400..600&family=Hanken+Grotesk:wght@300..800&display=swap">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="180x180" href="assets/favicon-180.png">
+<link rel="apple-touch-icon" href="assets/favicon-180.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Product Decision Lab">
+<meta property="og:url" content="https://tomasz-solis.github.io/product-decision-lab/one-decision.html">
+<meta property="og:title" content="One decision, all the way round">
+<meta property="og:description" content="Start at the decision. It tells you what to measure and how long you can afford to wait.">
+<meta property="og:image" content="https://tomasz-solis.github.io/product-decision-lab/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Elements with data-v and data-w are filled by scripts/build_case.py. Don't edit those by hand. -->
+<style>
+  /* Same tokens and type as index.html. */
+  :root {
+    color-scheme: light;
+    --paper: #f1f2f2;
+    --ink: #15171a;
+    --mute: #5b6068;
+    --rule: #c6c9cc;
+    --mark: #f2600c;
+    --sans: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --mono: "Azeret Mono", ui-monospace, "Cascadia Mono", monospace;
+    --aside: minmax(0, 5fr) minmax(0, 7fr);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+  main, .masthead, footer { max-width: 1280px; margin: 0 auto; padding-inline: clamp(1.25rem, 4vw, 3rem); }
+  h1, h2, h3, p, dl, dd, dt { margin: 0; }
+  p { max-width: 66ch; text-wrap: pretty; }
+  h1, h2, h3 { text-wrap: balance; }
+  a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .mark { background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 62% / 100% 82%; padding: 0 0.12em; }
+
+  .masthead { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 2rem; padding-block: 1rem; font: 500 0.75rem/1.4 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; }
+  .masthead > * { padding-block: 0.8rem; }
+
+  .opening { padding-block: clamp(1.5rem, 5vw, 4rem) clamp(3rem, 7vw, 5rem); }
+  h1 { max-width: 21ch; font-size: clamp(2.5rem, 6.4vw, 5.25rem); font-weight: 300; line-height: 1; letter-spacing: -0.035em; }
+  .overview { display: grid; grid-template-columns: var(--aside); gap: 2rem 3rem; margin-top: clamp(2rem, 4vw, 3.25rem); }
+  .overview > p { font-size: 1.15rem; line-height: 1.45; max-width: 36ch; }
+  /* The line on the right runs from the last step back to the first. */
+  .loop { position: relative; margin: 0; padding: 0 1.75rem 0 0; list-style: none; }
+  .loop::before { content: ""; position: absolute; top: 1.4rem; bottom: 1.4rem; right: 0; width: 1.1rem; border: 1px solid var(--ink); border-left: 0; }
+  .loop::after { content: ""; position: absolute; top: 1.4rem; right: 1.1rem; width: 0.5rem; height: 0.5rem; border: solid var(--ink); border-width: 0 0 1px 1px; transform: translateY(calc(-50% + 0.5px)) rotate(45deg); }
+  .loop li { border-bottom: 1px solid var(--rule); }
+  .loop li:last-child { border-bottom: 0; }
+  .loop a { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 0 1.5rem; min-height: 2.8rem; align-items: center; padding-block: 0.4rem; line-height: 1.35; text-decoration: none; }
+  .loop a:hover > span:first-child { text-decoration: underline; text-underline-offset: 0.2em; }
+  .loop a > span:first-child { font-weight: 700; }
+
+  .step { display: grid; grid-template-columns: var(--aside); gap: 1.25rem 3rem; padding-block: 1.5rem clamp(3.5rem, 7vw, 6rem); border-top: 1px solid var(--ink); }
+  h2 { font-size: 2.1rem; font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
+  .question { margin-top: 0.6rem; font-size: 1.15rem; line-height: 1.35; max-width: 26ch; }
+  .tool-used { margin-top: 0.9rem; font-size: 0.95rem; color: var(--mute); }
+  .body h3 { font-size: clamp(2.25rem, 4.6vw, 3.75rem); font-weight: 300; line-height: 1; letter-spacing: -0.03em; }
+  .body > p { margin-top: 1rem; }
+  .body h3 + p { margin-top: 1.4rem; }
+  .passes { margin-top: 1.75rem; padding-top: 0.9rem; border-top: 1px solid var(--rule); font-weight: 600; }
+  .passes span { display: block; font-weight: 400; color: var(--mute); }
+
+  .pairs + .passes { margin-top: 0; border-top: 0; }
+  .pairs dd .num { font-weight: 500; }
+
+  .chart { margin-top: 1.75rem; border-top: 1px solid var(--ink); }
+  .chart div { padding: 0.8rem 0 1rem; border-bottom: 1px solid var(--rule); }
+  .chart dt { display: flex; justify-content: space-between; gap: 1rem; line-height: 1.35; }
+  .chart .num { font-size: 1.15rem; font-weight: 500; white-space: nowrap; }
+  .bar { width: var(--w); height: 1.25rem; margin-top: 0.55rem; border: 1px solid var(--ink); background: var(--ink); }
+  .bar.limit { background: none; }
+  /* Waiting: zero sits at 40%, and the scale is the same on both sides. */
+  .around-zero { position: relative; }
+  .around-zero .track { position: relative; height: 1.25rem; margin-top: 0.55rem; }
+  .around-zero .track::before { content: ""; position: absolute; left: 40%; top: -0.35rem; bottom: -0.35rem; border-left: 1px solid var(--ink); }
+  .around-zero .bar { position: absolute; left: 40%; margin: 0; }
+  .around-zero .bar.loss { left: auto; right: 60%; background: none; }
+  .chart-title { margin-top: 2rem !important; font-weight: 600; }
+  .source { font-size: 0.95rem; color: var(--mute); }
+
+  .pairs { margin-top: 1.75rem; border-top: 1px solid var(--ink); }
+  .pairs div { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 0.25rem 1.5rem; padding: 0.9rem 0; border-bottom: 1px solid var(--rule); }
+  .pairs dt { font-weight: 700; line-height: 1.35; }
+
+  .button { display: inline-flex; align-items: center; min-height: 44px; padding: 0.7rem 1rem; border: 1px solid var(--ink); font-weight: 600; line-height: 1.25; text-decoration: none; }
+  .button:hover { background: var(--ink); color: var(--paper); }
+  .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 1.75rem; }
+  footer { padding-block: 1.5rem 3rem; border-top: 1px solid var(--ink); font-size: 0.95rem; }
+  footer a { display: inline-block; padding-block: 0.6rem; margin-right: 1.5rem; }
+
+  @media (max-width: 800px) {
+    :root { --aside: minmax(0, 1fr); }
+    .question { max-width: 40ch; }
+    .pairs div { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <a href="./">Product Decision Lab</a>
+  <span>Tomasz Solis</span>
+</header>
+<main>
+  <section class="opening">
+    <h1>Start at the decision. It tells you what to measure and how long you can afford to wait.</h1>
+    <div class="overview">
+      <p>This is one theoretical decision, taken all the way round until it changes the next one. The team, the checkout and the inputs are made up. The results come from running those inputs through the code behind my three tools.</p>
+      <ol class="loop" aria-label="The six steps. The last one leads back to the first.">
+        <li><a href="#s1"><span>1. Decide</span><span>Stabilize Core, with a warning</span></a></li>
+        <li><a href="#s2"><span>2. Choose what to learn</span><span>Uptake, worth up to <span data-v="ceiling">€72k</span></span></a></li>
+        <li><a href="#s3"><span>3. Check the metric</span><span>It counts users and should count orders</span></a></li>
+        <li><a href="#s4"><span>4. Price the pilot</span><span><span data-v="usual">€50k</span>, gone by week three</span></a></li>
+        <li><a href="#s5"><span>5. Decide again</span><span>Switch if it reads <span data-v="switch">41%</span> or more</span></a></li>
+        <li><a href="#s6"><span>6. Follow it round</span><span>The second-best option has expired</span></a></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s1">
+    <div>
+      <h2 id="s1">1. Decide</h2>
+      <p class="question">What would we pick if we had to pick today?</p>
+      <p class="tool-used">Product Decision Under Uncertainty</p>
+    </div>
+    <div class="body">
+      <h3>Stabilize Core, <span class="num" data-v="miss">€61k</span> past the loss limit</h3>
+      <p>A checkout fails on about one order in ten. The team can afford one project: stabilize the core, add an optional express path, build a new fraud layer, or do nothing.</p>
+      <p>Stabilize Core has the highest expected value, <span data-v="pick_ev">€373k</span> over two years. The express path is second with <span data-v="second_ev">€197k</span>. But if Stabilize Core goes badly, it loses <span data-v="miss">€61k</span> more than the team said it could accept. So it's a pick with a warning on it.</p>
+      <p class="passes"><span>Passes on</span> A pick, and a better question: what could change it?</p>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div>
+      <h2 id="s2">2. Choose what to learn</h2>
+      <p class="question">Which unknown is worth paying to know?</p>
+      <p class="tool-used">Product Decision Under Uncertainty</p>
+    </div>
+    <div class="body">
+      <h3>Uptake: up to <span class="num" data-v="ceiling">€72k</span>. Drift cost: <span class="num" data-v="drift_worth">€0</span>.</h3>
+      <p>Uptake is how many orders would go through the express path. Knowing it exactly is worth up to <span data-v="ceiling">€72k</span>, because the answer could change the pick.</p>
+      <p>The yearly cost of doing nothing is uncertain too, and it decides almost everything about the Do Nothing option. Knowing it is worth <span data-v="drift_worth">€0</span>. No answer in its range would put another option first.</p>
+      <p>That is why I don't start by fixing all the metrics. The decision shows which one matters.</p>
+      <p class="passes"><span>Passes on</span> One number to measure, and the most it can be worth.</p>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div>
+      <h2 id="s3">3. Check the metric</h2>
+      <p class="question">Is uptake fit to decide on?</p>
+      <p class="tool-used">Measurement Maturity Framework</p>
+    </div>
+    <div class="body">
+      <h3>The tool says ready. The metric is wrong.</h3>
+      <p>Say uptake has an owner, a query, tests, tracking, a guardrail and a review date. The tool answers: "<span data-v="metric_verdict">Ready, if your answers are right.</span>"</p>
+      <p>Every answer was right and the metric was still wrong. My own model described uptake as a share of users and then multiplied it by orders. Suppose <span data-v="share_users">30%</span> of users take the express path and they order twice as often as everyone else. That is <span data-v="share_orders">46%</span> of orders. The first number keeps the pick and the second one changes it.</p>
+      <p>The tool can tell whether a metric is looked after. It can't tell whether it counts the right thing. That took a person reading the units.</p>
+      <p>I kept the model's 10% to 50% range and now read it as orders. If you picture it as users, the range should be higher and the pick could change.</p>
+      <p class="passes"><span>Passes on</span> Uptake, now defined as a share of orders.</p>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s4">
+    <div>
+      <h2 id="s4">4. Price the pilot</h2>
+      <p class="question">Is it worth testing before we commit?</p>
+      <p class="tool-used">Product Decision Under Uncertainty for the value, Experiment Architect for the days</p>
+    </div>
+    <div class="body">
+      <h3>Worth <span class="num" data-v="usual">€50k</span>. Worth nothing by <span class="mark">week three</span>.</h3>
+      <p>A pilot can be wrong in two ways. A small one is noisy, and more orders fix that. It can also differ from the real launch, because the people in it are keener or the feature is new. More orders don't fix that.</p>
+      <p class="chart-title">What a pilot is worth, by size and by how far it typically lands from the full launch</p>
+      <dl class="chart">
+        <div><dt><span>400 orders, 10 points off</span><span class="num" data-v="loose">€26k</span></dt><dd class="bar" aria-hidden="true" data-w="w_loose" style="--w:36.2%"></dd></div>
+        <div><dt><span>20,000 orders, 10 points off</span><span class="num" data-v="loose_big">€27k</span></dt><dd class="bar" aria-hidden="true" data-w="w_loose_big" style="--w:37.5%"></dd></div>
+        <div><dt><span>400 orders, 2 points off</span><span class="num" data-v="close">€62k</span></dt><dd class="bar" aria-hidden="true" data-w="w_close" style="--w:86.2%"></dd></div>
+        <div><dt><span>Knowing uptake exactly</span><span class="num" data-v="ceiling">€72k</span></dt><dd class="bar limit" aria-hidden="true" style="--w:100%"></dd></div>
+      </dl>
+      <p>Fifty times more orders adds <span data-v="more_orders">€1k</span>. A pilot that looks more like the launch adds <span data-v="closer">€36k</span>. So I'd spend on who is in the pilot before spending on how many, and compare those people with everyone else before trusting the reading.</p>
+      <p class="chart-title">What the same pilot is worth if all other work stops for it (400 orders, 5 points off)</p>
+      <dl class="chart around-zero">
+        <div><dt><span>No wait</span><span class="num" data-v="wait_0">€50k</span></dt><dd class="track" aria-hidden="true"><span class="bar" data-w="w_wait_0" style="--w:50.1%"></span></dd></div>
+        <div><dt><span>1 week</span><span class="num" data-v="wait_1">€30k</span></dt><dd class="track" aria-hidden="true"><span class="bar" data-w="w_wait_1" style="--w:29.7%"></span></dd></div>
+        <div><dt><span>2 weeks</span><span class="num" data-v="wait_2">€9k</span></dt><dd class="track" aria-hidden="true"><span class="bar" data-w="w_wait_2" style="--w:9.4%"></span></dd></div>
+        <div><dt><span>3 weeks</span><span class="num" data-v="wait_3">-€11k</span></dt><dd class="track" aria-hidden="true"><span class="bar loss" data-w="w_wait_3" style="--w:11.0%"></span></dd></div>
+        <div><dt><span>4 weeks</span><span class="num" data-v="wait_4">-€31k</span></dt><dd class="track" aria-hidden="true"><span class="bar loss" data-w="w_wait_4" style="--w:31.4%"></span></dd></div>
+      </dl>
+      <p>Each week of waiting costs about <span data-v="week_cost">€20k</span>. This pilot needs <span data-v="days">20</span> days if one order in ten goes into it: <span data-v="enrol_days">6</span> to collect the orders and 14 to see people come back. So how it is run matters more than how big it is.</p>
+      <dl class="pairs">
+        <div><dt>Stop everything and wait</dt><dd><span class="num" data-v="paused">-€8k</span>. Worse than not running it.</dd></div>
+        <div><dt>Start Stabilize Core and pilot beside it</dt><dd><span class="num" data-v="beside">€16k</span>, even though a switch writes off about <span data-v="spent">€120k</span> already spent. This is what I'd do.</dd></div>
+        <div><dt>Pilot with time to spare</dt><dd><span class="num" data-v="usual">€50k</span>, if the decision isn't due yet and nothing has started.</dd></div>
+      </dl>
+      <p class="source">Before the cost of building and running the pilot. Waiting is this expensive because the model counts a fixed two years, so every week of delay is a week of benefit lost. The write-off assumes the money is spent evenly until launch.</p>
+      <p class="passes"><span>Passes on</span> Start Stabilize Core, with a small, realistic pilot beside it.</p>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s5">
+    <div>
+      <h2 id="s5">5. Decide again</h2>
+      <p class="question">Which result would change our mind?</p>
+      <p class="tool-used">Product Decision Under Uncertainty</p>
+    </div>
+    <div class="body">
+      <h3><span class="num" data-v="switch">41%</span> uptake or more</h3>
+      <p>The rule is written before the pilot starts, while nobody has a result to defend.</p>
+      <dl class="pairs">
+        <div><dt>What if it reads 30%?</dt><dd>Keep Stabilize Core.</dd></div>
+        <div><dt>What if it reads 45%?</dt><dd>Switch to the express path.</dd></div>
+      </dl>
+      <p>The bar moves with what we know and what we've already done. Known exactly, uptake of <span data-v="published_switch">33%</span> would be enough, because the express path would then be the only option inside both limits. A pilot leaves doubt, so it takes <span data-v="switch_unstarted">36%</span>. Once Stabilize Core has started, switching costs money, so it takes <span data-v="switch">41%</span>.</p>
+      <p>Expect some disappointment too. In the simulated cases where the pilot says switch, it reads <span data-v="read_high">45%</span> on average and the truth is <span data-v="truth_high">41%</span>. High readings are partly luck. The values above already allow for that. Tell the team before launch, or a normal result will look like a failure.</p>
+      <p class="passes"><span>Passes on</span> A decision, with the forecast it was based on.</p>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s6">
+    <div>
+      <h2 id="s6">6. Follow it round</h2>
+      <p class="question">What does this decision change for the next one?</p>
+      <p class="tool-used">All three, and the people using them</p>
+    </div>
+    <div class="body">
+      <h3>The second-best option expires</h3>
+      <p>Today the express path is <span data-v="ahead">€302k</span> better than doing nothing. Once Stabilize Core has shipped, it is <span data-v="behind">€73k</span> worse, because many of the failures it would have avoided are already gone. A ranked roadmap hides this. Number two was ranked in a world that number one changes.</p>
+      <dl class="pairs">
+        <div><dt>How far was the pilot from the launch?</dt><dd>Log the forecast and the real number. If the team learns to land within 5 points and not 10, the next pilot like this is worth <span data-v="better_next">€24k</span> more, before any waiting.</dd></div>
+        <div><dt>Who reports the reading?</dt><dd>Once <span data-v="switch">41%</span> decides the budget, someone gains from a high number. If a reading is 10 points too high and nobody knows, the pilot is <span data-v="flattered">€47k</span> worse than no pilot. Give it to someone with nothing to win.</dd></div>
+        <div><dt>What about the loss limit?</dt><dd>This pick broke it. Record that as an exception, with an owner and a reason. If exceptions pile up, review the limit between decisions and not during one. A limit that moves on request teaches people to ask.</dd></div>
+        <div><dt>When do we look again?</dt><dd>If the launch takes <span data-v="late">7.3</span> months or longer, or the fix removes <span data-v="removes">52%</span> of failures or less. At those values, a fresh choice today would go the other way. Compare again each month until launch, counting only money not yet spent. Finishing may still win. The project's sponsor owns this check.</dd></div>
+      </dl>
+      <p class="passes"><span>Passes on</span> Better inputs, a recorded exception and a new list of options. Back to step 1.</p>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="limits">
+    <div>
+      <h2 id="limits">What this doesn't show</h2>
+    </div>
+    <div class="body">
+      <p style="margin-top:0">It isn't a track record. No pilot was run and nobody shipped anything. Apart from the checkout failure rate, which loosely follows one public dataset, every input is a judgment.</p>
+      <p>The weakest one is how far a pilot lands from the full launch. I show 2, 5 and 10 points because the pilot's value depends on it far more than on its size.</p>
+      <p>The tools don't pass data to each other. A person carries each result to the next step, and that is where the mistake in step 3 was caught.</p>
+      <div class="links">
+        <a class="button" href="https://beforeyouship.streamlit.app/">Try the decision model</a>
+        <a href="https://github.com/tomasz-solis/product-decision-lab/blob/main/scripts/build_case.py">Code behind this page</a>
+        <a href="https://github.com/tomasz-solis/product-decision-under-uncertainty/blob/main/NARRATIVE.md">The full written case</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <a href="./">All the work</a>
+  <a href="mailto:tomasz.solis@gmail.com">Email me</a>
+  <a href="https://www.linkedin.com/in/tomaszsolis">LinkedIn</a>
+</footer>
+</body>
+</html>

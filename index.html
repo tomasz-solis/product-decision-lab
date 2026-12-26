@@ -262,9 +262,9 @@
     <div>
       <p class="statement">I build decision tools for product teams working with incomplete evidence. They check the metrics, plan and read experiments, and compare options when a clean test isn't possible.</p>
       <div class="actions">
-        <a class="button primary" href="https://beforeyouship.streamlit.app/">Start here: Product Decision Under Uncertainty</a>
+        <a class="button primary" href="one-decision.html">Start here: one decision, all the way round</a>
         <a class="button" href="mailto:tomasz.solis@gmail.com">Email me</a>
-        <span class="wake">Live app, may take a moment to wake</span>
+        <span class="wake">A six-minute read</span>
       </div>
     </div>
   </section>
@@ -286,7 +286,7 @@
       <span class="answer">In the platform example, the recommended option misses the team's loss limit by <span class="mark num">€61k</span>.</span></span>
     </a></li>
   </ol>
-  <p class="note data-note">Three separate tools, each with its own example. These demos use synthetic and public data only. The methods come from my own work on product decisions.</p>
+  <p class="note data-note">People usually go through these in order. I start at Decide, because the decision shows which metric matters and whether a test is worth the wait. <a href="one-decision.html">One theoretical case</a> goes all the way round. The three examples here are separate, and everything uses synthetic or public data.</p>
 
   <section class="tool" id="measure" aria-labelledby="measure-name">
     <div class="about">
@@ -351,7 +351,7 @@
           <p>A team wants to A/B test a change. With realistic traffic and baseline rate, a properly powered test would run far past the decision date. The pressure is to run it anyway and read it early.</p>
           <p>Running underpowered and peeking early is the classic way to ship on noise. Skipping rigor and going with gut feel is no better.</p>
           <p>A reverse MDE check shows the real constraint first: the smallest effect the test can detect in time is bigger than any effect anyone expects, so this A/B test can't settle the question. The team can still run it as a check for large harm. The ship call then uses a Bayesian read (probability of a positive lift, and expected loss if wrong). That read doesn't add evidence. It states how much risk the team takes by shipping on a weak signal. Where randomization isn't possible at all, the app points to a causal method and lists what that method has to assume.</p>
-          <p>The decision no longer waits for a test that can't finish in time. It rests on a loss limit the team agreed in advance, and the write-up says what is still unknown.</p>
+          <p>In the written case the app still says hold. The expected loss is inside the limit the team agreed in advance, but failed payments are too rare for this test to check. The team now knows what stops the launch, and it isn't the p-value.</p>
           <p>The loss limit belongs in planning, not the readout. Agreeing on the acceptable cost of being wrong is much easier before anyone has a result they like.</p>
         </details>
     </div>
@@ -361,7 +361,7 @@
     <div class="about">
       <h2 id="decide-name">Product Decision Under Uncertainty</h2>
       <p class="app-name">Live as Before You Ship</p>
-      <p><strong>If you read one thing, read this one.</strong> Decision analysis for one irreversible platform investment. It gives a recommendation leadership can review, and shows which limits and which assumptions would change it.</p>
+      <p>Decision analysis for one irreversible platform investment. It gives a recommendation leadership can review, and shows which limits and which assumptions would change it.</p>
       <p class="methods">Monte Carlo simulation, guardrail policy, policy frontier, assumption provenance.</p>
       <div class="actions">
         <a class="button" href="https://beforeyouship.streamlit.app/">Open the live app</a>
@@ -397,7 +397,7 @@
         <details>
           <summary>Choosing between irreversible options with no clean experiment.</summary>
           <p><em>Illustrative scenario.</em></p>
-          <p>A team has to pick one of several hard-to-reverse options before a fixed deadline. There is no way to run an experiment first, and the choice can't be cheaply undone.</p>
+          <p>A team has to pick one of several hard-to-reverse options before a fixed deadline. They can't run a clean A/B test of the options first, and the choice can't be cheaply undone.</p>
           <p>The usual business case gives one payoff number per option, three if the author is careful. That treats everyone as indifferent to risk, and it hides how different the downsides are. The debate circles the point estimates, the least trustworthy numbers in the room.</p>
           <p>The app sets it up as a decision under uncertainty: written, reviewable assumptions and a Monte Carlo model of all of them together, in place of a spreadsheet of midpoints. A guardrail policy sets the limits, and the page shows which limits and which assumptions would change the call. In the published run no option clears every guardrail, so the recommendation is an explicit expected-value fallback.</p>
           <p>The discussion can then move from whose estimate is right to which assumptions the decision depends on and which guardrails make a choice safe enough. The recommendation comes with its own list of what would change it.</p>
@@ -407,11 +407,11 @@
   </section>
 
   <section class="plain">
-    <h2>Routes by role</h2>
+    <h2>Where I was wrong</h2>
     <dl class="routes">
-      <div><dt>Product Data Scientist / Decision Scientist</dt><dd><a href="#test">Experiment Architect</a>, then <a href="#decide">Product Decision Under Uncertainty</a>, then <a href="https://github.com/tomasz-solis/public-signals-mislead">Public Signals Mislead</a>.</dd></div>
-      <div><dt>Staff / Principal Product Analyst</dt><dd><a href="#decide">Product Decision Under Uncertainty</a>, then <a href="#measure">Measurement Maturity Framework</a>, then <a href="https://github.com/tomasz-solis/public-signals-mislead">Public Signals Mislead</a>.</dd></div>
-      <div><dt>Applied ML / Decision Systems</dt><dd><a href="https://github.com/tomasz-solis/trackside-labs">Trackside Labs</a>, then <a href="#decide">Product Decision Under Uncertainty</a>, then <a href="https://github.com/tomasz-solis/dial-in">Dial In</a>.</dd></div>
+      <div><dt>A limit that only repeated the ranking</dt><dd>My first cap on regret used the average. That only repeats expected value in other words, so I replaced it with one that reads the bad cases. <a href="https://github.com/tomasz-solis/product-decision-under-uncertainty/blob/main/docs/adr/adr-002-guardrailed-expected-value-policy.md">Decision record</a></dd></div>
+      <div><dt>A table that told cautious teams to do nothing</dt><dd>It left out what the failures already cost today. Counting them reversed the advice. <a href="https://github.com/tomasz-solis/product-decision-under-uncertainty/blob/main/CHANGELOG.md">Changelog</a></dd></div>
+      <div><dt>A metric check that missed three out of three</dt><dd>I ran it on three public metric failures and it caught none of them. It can see that a metric has no owner. It can't see that the logic is wrong. <a href="https://github.com/tomasz-solis/measurement-maturity-framework/tree/main/case_studies">The three cases</a></dd></div>
     </dl>
   </section>
 
